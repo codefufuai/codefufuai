@@ -58,8 +58,8 @@
 .m50_4 { animation: km50_4 11.1s linear infinite; }@keyframes km50_5 { 0.000% { fill:#9be9a8; } 26.977% { fill:#9be9a8; } 27.027% { fill:#54aeff; } 27.928% { fill:#0a5cc2; } 31.532% { fill:#0969da; } 38.739% { fill:#3d8ae0; } 50.450% { fill:#79b3ec; } 55.806% { fill:#79b3ec; } 55.856% { fill:#ebedf0; } 59.409% { fill:#ebedf0; } 59.459% { fill:#54aeff; } 60.360% { fill:#0a5cc2; } 63.964% { fill:#0969da; } 71.171% { fill:#3d8ae0; } 82.883% { fill:#79b3ec; } 100% { fill:#79b3ec; } }
 .m50_5 { animation: km50_5 11.1s linear infinite; }@keyframes km50_6 { 0.000% { fill:#9be9a8; } 27.878% { fill:#9be9a8; } 27.928% { fill:#54aeff; } 28.829% { fill:#0a5cc2; } 32.432% { fill:#0969da; } 39.640% { fill:#3d8ae0; } 51.351% { fill:#79b3ec; } 56.707% { fill:#79b3ec; } 56.757% { fill:#ebedf0; } 58.509% { fill:#ebedf0; } 58.559% { fill:#54aeff; } 59.459% { fill:#0a5cc2; } 63.063% { fill:#0969da; } 70.270% { fill:#3d8ae0; } 81.982% { fill:#79b3ec; } 100% { fill:#79b3ec; } }
 .m50_6 { animation: km50_6 11.1s linear infinite; }@keyframes km51_6 { 0.000% { fill:#9be9a8; } 28.779% { fill:#9be9a8; } 28.829% { fill:#54aeff; } 29.730% { fill:#0a5cc2; } 33.333% { fill:#0969da; } 40.541% { fill:#3d8ae0; } 52.252% { fill:#79b3ec; } 57.608% { fill:#79b3ec; } 57.658% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
-.m51_6 { animation: km51_6 11.1s linear infinite; }@keyframes km51_5 { 0.000% { fill:#ebedf0; } 29.680% { fill:#ebedf0; } 29.730% { fill:#54aeff; } 30.631% { fill:#0a5cc2; } 34.234% { fill:#0969da; } 41.441% { fill:#3d8ae0; } 53.153% { fill:#79b3ec; } 58.509% { fill:#79b3ec; } 58.559% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
-.m51_5 { animation: km51_5 11.1s linear infinite; }@keyframes km52_5 { 0.000% { fill:#ebedf0; } 30.581% { fill:#ebedf0; } 30.631% { fill:#54aeff; } 31.532% { fill:#0a5cc2; } 35.135% { fill:#0969da; } 42.342% { fill:#3d8ae0; } 54.054% { fill:#79b3ec; } 59.409% { fill:#79b3ec; } 59.459% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
+.m51_6 { animation: km51_6 11.1s linear infinite; }@keyframes km52_6 { 0.000% { fill:#ebedf0; } 29.680% { fill:#ebedf0; } 29.730% { fill:#54aeff; } 30.631% { fill:#0a5cc2; } 34.234% { fill:#0969da; } 41.441% { fill:#3d8ae0; } 53.153% { fill:#79b3ec; } 58.509% { fill:#79b3ec; } 58.559% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
+.m52_6 { animation: km52_6 11.1s linear infinite; }@keyframes km52_5 { 0.000% { fill:#9be9a8; } 30.581% { fill:#9be9a8; } 30.631% { fill:#54aeff; } 31.532% { fill:#0a5cc2; } 35.135% { fill:#0969da; } 42.342% { fill:#3d8ae0; } 54.054% { fill:#79b3ec; } 59.409% { fill:#79b3ec; } 59.459% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
 .m52_5 { animation: km52_5 11.1s linear infinite; }@keyframes km52_4 { 0.000% { fill:#9be9a8; } 31.482% { fill:#9be9a8; } 31.532% { fill:#54aeff; } 32.432% { fill:#0a5cc2; } 36.036% { fill:#0969da; } 43.243% { fill:#3d8ae0; } 54.955% { fill:#79b3ec; } 60.310% { fill:#79b3ec; } 60.360% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
 .m52_4 { animation: km52_4 11.1s linear infinite; }@keyframes km52_3 { 0.000% { fill:#9be9a8; } 32.382% { fill:#9be9a8; } 32.432% { fill:#54aeff; } 33.333% { fill:#0a5cc2; } 36.937% { fill:#0969da; } 44.144% { fill:#3d8ae0; } 55.856% { fill:#79b3ec; } 61.211% { fill:#79b3ec; } 61.261% { fill:#ebedf0; } 100% { fill:#ebedf0; } }
 .m52_3 { animation: km52_3 11.1s linear infinite; }@keyframes km52_2 { 0.000% { fill:#9be9a8; } 33.283% { fill:#9be9a8; } 33.333% { fill:#54aeff; } 34.234% { fill:#0a5cc2; } 37.838% { fill:#0969da; } 45.045% { fill:#3d8ae0; } 56.757% { fill:#79b3ec; } 62.112% { fill:#79b3ec; } 62.162% { fill:#ebedf0; } 67.518% { fill:#ebedf0; } 67.568% { fill:#54aeff; } 68.468% { fill:#0a5cc2; } 72.072% { fill:#0969da; } 79.279% { fill:#3d8ae0; } 90.991% { fill:#79b3ec; } 100% { fill:#79b3ec; } }
@@ -456,14 +456,15 @@
 <rect x="874" y="96" width="12" height="12" rx="2" class="m51_2" fill="#9be9a8"/>
 <rect x="874" y="112" width="12" height="12" rx="2" class="m51_3" fill="#9be9a8"/>
 <rect x="874" y="128" width="12" height="12" rx="2" class="m51_4" fill="#9be9a8"/>
-<rect x="874" y="144" width="12" height="12" rx="2" class="m51_5" fill="#ebedf0"/>
+<rect x="874" y="144" width="12" height="12" rx="2" class="h0" fill="#ebedf0"/>
 <rect x="874" y="160" width="12" height="12" rx="2" class="m51_6" fill="#9be9a8"/>
 <rect x="890" y="64" width="12" height="12" rx="2" class="m52_0" fill="#9be9a8"/>
 <rect x="890" y="80" width="12" height="12" rx="2" class="m52_1" fill="#9be9a8"/>
 <rect x="890" y="96" width="12" height="12" rx="2" class="m52_2" fill="#9be9a8"/>
 <rect x="890" y="112" width="12" height="12" rx="2" class="m52_3" fill="#9be9a8"/>
 <rect x="890" y="128" width="12" height="12" rx="2" class="m52_4" fill="#9be9a8"/>
-<rect x="890" y="144" width="12" height="12" rx="2" class="m52_5" fill="#ebedf0"/>
+<rect x="890" y="144" width="12" height="12" rx="2" class="m52_5" fill="#9be9a8"/>
+<rect x="890" y="160" width="12" height="12" rx="2" class="m52_6" fill="#ebedf0"/>
 <text x="782" y="186" font-size="8.5" fill="#0969da" text-anchor="start" opacity="0.8">出生 2026-10-31</text>
 <text x="808" y="204" font-size="10" fill="#8c959f" text-anchor="end">少</text>
 <rect x="816" y="197" width="8" height="8" rx="1.5" class="h0"/>
@@ -477,9 +478,9 @@
 <text class="r0 num" x="210" y="226" font-size="12" font-weight="600" fill="#424a53">17</text>
 <text class="r1 num" x="296" y="226" font-size="12" font-weight="600" fill="#424a53">27</text>
 <text class="r2 num" x="383" y="226" font-size="12" font-weight="600" fill="#424a53">36</text>
-<text class="r3 num" x="470" y="226" font-size="12" font-weight="600" fill="#424a53">44</text>
-<text class="r4 num" x="556" y="226" font-size="12" font-weight="600" fill="#424a53">48</text>
-<text class="r5 num" x="642" y="226" font-size="12" font-weight="600" fill="#424a53">49</text>
-<text class="r6 num" x="729" y="226" font-size="12" font-weight="600" fill="#424a53">52</text>
-<text class="r7 num" x="816" y="226" font-size="12" font-weight="600" fill="#424a53">56</text>
+<text class="r3 num" x="470" y="226" font-size="12" font-weight="600" fill="#424a53">45</text>
+<text class="r4 num" x="556" y="226" font-size="12" font-weight="600" fill="#424a53">49</text>
+<text class="r5 num" x="642" y="226" font-size="12" font-weight="600" fill="#424a53">50</text>
+<text class="r6 num" x="729" y="226" font-size="12" font-weight="600" fill="#424a53">53</text>
+<text class="r7 num" x="816" y="226" font-size="12" font-weight="600" fill="#424a53">57</text>
 </svg>
