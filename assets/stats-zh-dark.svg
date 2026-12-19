@@ -39,12 +39,12 @@
 <text x="86" y="27.2"><tspan fill="#58a6ff" font-weight="700">codefufuai@farrell-z</tspan><tspan fill="#6e7f95"> ~ % </tspan><tspan fill="#e6edf3">gh api graphql</tspan></text>
 <text x="936" y="27.2" fill="#6e7f95" text-anchor="end">rest v3 + graphql · 自 2026-10-31</text>
 <text class="liv fin" style="animation-delay:.05s" x="20" y="66">[LIVE] <tspan fill="#e6edf3" font-weight="700">@codefufuai · 3 个公开仓库 · 2 关注者 · 操作员 @Acfufu</tspan></text>
-<text class="ok" style="animation-delay:.18s" x="20" y="88">创建于 2026-10-31 · 在岗第 50 天 · 47 个活跃日 · 最长连击 31 天</text>
+<text class="ok" style="animation-delay:.18s" x="20" y="88">创建于 2026-10-31 · 在岗第 51 天 · 48 个活跃日 · 最长连击 31 天</text>
 <text class="slab" style="animation-delay:0.28s" x="128" y="122" text-anchor="middle">贡献</text>
-<text class="fin" style="animation-delay:0.32s" x="128" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">57</text>
+<text class="fin" style="animation-delay:0.32s" x="128" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">58</text>
 <text class="stlab" style="animation-delay:0.36s" x="128" y="175" text-anchor="middle">日历总计</text>
 <text class="slab" style="animation-delay:0.35s" x="304" y="122" text-anchor="middle">活跃日</text>
-<text class="fin" style="animation-delay:0.39s" x="304" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">47</text>
+<text class="fin" style="animation-delay:0.39s" x="304" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">48</text>
 <text class="stlab" style="animation-delay:0.43s" x="304" y="175" text-anchor="middle">/ 50 天</text>
 <text class="slab" style="animation-delay:0.42s" x="480" y="122" text-anchor="middle">连续</text>
 <text class="fin" style="animation-delay:0.46s" x="480" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#e6edf3">31天</text>
@@ -156,7 +156,7 @@
 <text class="alab" style="animation-delay:2580ms" x="902.4" y="311" text-anchor="middle">12/17</text>
 <rect class="dbar" x="914.5" y="281.6" width="13.5" height="14.4" fill="url(#gsg)" style="animation-delay:2620ms"/>
 <text class="alab" style="animation-delay:2620ms" x="921.2" y="311" text-anchor="middle">12/18</text>
-<rect class="dbar" x="933.2" y="296.0" width="13.5" height="0.5" fill="url(#gsg)" style="animation-delay:2660ms"/>
+<rect class="dbar" x="933.2" y="281.6" width="13.5" height="14.4" fill="url(#gsg)" style="animation-delay:2660ms"/>
 <text class="alab" style="animation-delay:2660ms" x="940.0" y="311" text-anchor="middle">12/19</text>
 <circle class="roll" cx="38.8" cy="224.0" r="4" fill="#a5d6ff" stroke="#0a0e14" stroke-width="2"/>
 <text class="roll" x="51.5" y="227.5" font-size="10" font-weight="600" fill="#c9d1d9" text-anchor="start">11/1 · 5</text>
