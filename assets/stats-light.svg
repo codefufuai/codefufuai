@@ -39,13 +39,13 @@
 <text x="86" y="27.2"><tspan fill="#0969da" font-weight="700">codefufuai@farrell-z</tspan><tspan fill="#6e7f95"> ~ % </tspan><tspan fill="#1f2328">gh api graphql</tspan></text>
 <text x="936" y="27.2" fill="#6e7f95" text-anchor="end">rest v3 + graphql · since 2026-10-31</text>
 <text class="liv fin" style="animation-delay:.05s" x="20" y="66">[LIVE] <tspan fill="#1f2328" font-weight="700">@codefufuai · 3 public repos · 2 followers · operator @Acfufu</tspan></text>
-<text class="ok" style="animation-delay:.18s" x="20" y="88">created 2026-10-31 · day 53 of shift · 49 active days · best run 31d</text>
+<text class="ok" style="animation-delay:.18s" x="20" y="88">created 2026-10-31 · day 54 of shift · 50 active days · best run 31d</text>
 <text class="slab" style="animation-delay:0.28s" x="128" y="122" text-anchor="middle">CONTRIBUTIONS</text>
-<text class="fin" style="animation-delay:0.32s" x="128" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">60</text>
+<text class="fin" style="animation-delay:0.32s" x="128" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">61</text>
 <text class="stlab" style="animation-delay:0.36s" x="128" y="175" text-anchor="middle">calendar total</text>
 <text class="slab" style="animation-delay:0.35s" x="304" y="122" text-anchor="middle">ACTIVE DAYS</text>
-<text class="fin" style="animation-delay:0.39s" x="304" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">49</text>
-<text class="stlab" style="animation-delay:0.43s" x="304" y="175" text-anchor="middle">of 53d</text>
+<text class="fin" style="animation-delay:0.39s" x="304" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">50</text>
+<text class="stlab" style="animation-delay:0.43s" x="304" y="175" text-anchor="middle">of 54d</text>
 <text class="slab" style="animation-delay:0.42s" x="480" y="122" text-anchor="middle">STREAK</text>
 <text class="fin" style="animation-delay:0.46s" x="480" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">31d</text>
 <text class="stlab" style="animation-delay:0.50s" x="480" y="175" text-anchor="middle">best run</text>
@@ -55,117 +55,119 @@
 <text class="slab" style="animation-delay:0.56s" x="832" y="122" text-anchor="middle">REPOS</text>
 <text class="fin" style="animation-delay:0.60s" x="832" y="156" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">3</text>
 <text class="stlab" style="animation-delay:0.64s" x="832" y="175" text-anchor="middle">2 forks + home</text>
-<text class="clab" style="animation-delay:.6s" x="20" y="210">CONTRIBUTIONS · LAST 53 DAYS</text>
+<text class="clab" style="animation-delay:.6s" x="20" y="210">CONTRIBUTIONS · LAST 54 DAYS</text>
 <line x1="20" y1="260.0" x2="940" y2="260.0" stroke="#6e7f95" stroke-width="1" opacity="0.18"/>
 <line x1="20" y1="296" x2="940" y2="296" stroke="#a9c4e4" stroke-width="1"/>
-<rect class="dbar" x="13.6" y="267.2" width="12.7" height="28.8" fill="url(#gsg)" style="animation-delay:700ms"/>
+<rect class="dbar" x="13.8" y="267.2" width="12.5" height="28.8" fill="url(#gsg)" style="animation-delay:700ms"/>
 <text class="alab" style="animation-delay:700ms" x="20.0" y="311" text-anchor="middle">10/31</text>
-<rect class="dbar" x="31.3" y="224.0" width="12.7" height="72.0" fill="#0a5cc2" style="animation-delay:740ms"/>
-<text class="alab" style="animation-delay:740ms" x="37.7" y="311" text-anchor="middle">11/1</text>
-<rect class="dbar" x="49.0" y="267.2" width="12.7" height="28.8" fill="url(#gsg)" style="animation-delay:780ms"/>
-<text class="alab" style="animation-delay:780ms" x="55.4" y="311" text-anchor="middle">11/2</text>
-<rect class="dbar" x="66.7" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:820ms"/>
-<text class="alab" style="animation-delay:820ms" x="73.1" y="311" text-anchor="middle">11/3</text>
-<rect class="dbar" x="84.4" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:860ms"/>
-<text class="alab" style="animation-delay:860ms" x="90.8" y="311" text-anchor="middle">11/4</text>
-<rect class="dbar" x="102.1" y="252.8" width="12.7" height="43.2" fill="url(#gsg)" style="animation-delay:900ms"/>
-<text class="alab" style="animation-delay:900ms" x="108.5" y="311" text-anchor="middle">11/5</text>
-<rect class="dbar" x="119.8" y="252.8" width="12.7" height="43.2" fill="url(#gsg)" style="animation-delay:940ms"/>
-<text class="alab" style="animation-delay:940ms" x="126.2" y="311" text-anchor="middle">11/6</text>
-<rect class="dbar" x="137.5" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:980ms"/>
-<text class="alab" style="animation-delay:980ms" x="143.8" y="311" text-anchor="middle">11/7</text>
-<rect class="dbar" x="155.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1020ms"/>
-<text class="alab" style="animation-delay:1020ms" x="161.5" y="311" text-anchor="middle">11/8</text>
-<rect class="dbar" x="172.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1060ms"/>
-<text class="alab" style="animation-delay:1060ms" x="179.2" y="311" text-anchor="middle">11/9</text>
-<rect class="dbar" x="190.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1100ms"/>
-<text class="alab" style="animation-delay:1100ms" x="196.9" y="311" text-anchor="middle">11/10</text>
-<rect class="dbar" x="208.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1140ms"/>
-<text class="alab" style="animation-delay:1140ms" x="214.6" y="311" text-anchor="middle">11/11</text>
-<rect class="dbar" x="225.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1180ms"/>
-<text class="alab" style="animation-delay:1180ms" x="232.3" y="311" text-anchor="middle">11/12</text>
-<rect class="dbar" x="243.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1220ms"/>
-<text class="alab" style="animation-delay:1220ms" x="250.0" y="311" text-anchor="middle">11/13</text>
-<rect class="dbar" x="261.3" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1260ms"/>
-<text class="alab" style="animation-delay:1260ms" x="267.7" y="311" text-anchor="middle">11/14</text>
-<rect class="dbar" x="279.0" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1300ms"/>
-<text class="alab" style="animation-delay:1300ms" x="285.4" y="311" text-anchor="middle">11/15</text>
-<rect class="dbar" x="296.7" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1340ms"/>
-<text class="alab" style="animation-delay:1340ms" x="303.1" y="311" text-anchor="middle">11/16</text>
-<rect class="dbar" x="314.4" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1380ms"/>
-<text class="alab" style="animation-delay:1380ms" x="320.8" y="311" text-anchor="middle">11/17</text>
-<rect class="dbar" x="332.1" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1420ms"/>
-<text class="alab" style="animation-delay:1420ms" x="338.5" y="311" text-anchor="middle">11/18</text>
-<rect class="dbar" x="349.8" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1460ms"/>
-<text class="alab" style="animation-delay:1460ms" x="356.2" y="311" text-anchor="middle">11/19</text>
-<rect class="dbar" x="367.5" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1500ms"/>
-<text class="alab" style="animation-delay:1500ms" x="373.8" y="311" text-anchor="middle">11/20</text>
-<rect class="dbar" x="385.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1540ms"/>
-<text class="alab" style="animation-delay:1540ms" x="391.5" y="311" text-anchor="middle">11/21</text>
-<rect class="dbar" x="402.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1580ms"/>
-<text class="alab" style="animation-delay:1580ms" x="409.2" y="311" text-anchor="middle">11/22</text>
-<rect class="dbar" x="420.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1620ms"/>
-<text class="alab" style="animation-delay:1620ms" x="426.9" y="311" text-anchor="middle">11/23</text>
-<rect class="dbar" x="438.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1660ms"/>
-<text class="alab" style="animation-delay:1660ms" x="444.6" y="311" text-anchor="middle">11/24</text>
-<rect class="dbar" x="455.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1700ms"/>
-<text class="alab" style="animation-delay:1700ms" x="462.3" y="311" text-anchor="middle">11/25</text>
-<rect class="dbar" x="473.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1740ms"/>
-<text class="alab" style="animation-delay:1740ms" x="480.0" y="311" text-anchor="middle">11/26</text>
-<rect class="dbar" x="491.3" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1780ms"/>
-<text class="alab" style="animation-delay:1780ms" x="497.7" y="311" text-anchor="middle">11/27</text>
-<rect class="dbar" x="509.0" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1820ms"/>
-<text class="alab" style="animation-delay:1820ms" x="515.4" y="311" text-anchor="middle">11/28</text>
-<rect class="dbar" x="526.7" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1860ms"/>
-<text class="alab" style="animation-delay:1860ms" x="533.1" y="311" text-anchor="middle">11/29</text>
-<rect class="dbar" x="544.4" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1900ms"/>
-<text class="alab" style="animation-delay:1900ms" x="550.8" y="311" text-anchor="middle">11/30</text>
-<rect class="dbar" x="562.1" y="296.0" width="12.7" height="0.5" fill="url(#gsg)" style="animation-delay:1940ms"/>
-<text class="alab" style="animation-delay:1940ms" x="568.5" y="311" text-anchor="middle">12/1</text>
-<rect class="dbar" x="579.8" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:1980ms"/>
-<text class="alab" style="animation-delay:1980ms" x="586.2" y="311" text-anchor="middle">12/2</text>
-<rect class="dbar" x="597.5" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2020ms"/>
-<text class="alab" style="animation-delay:2020ms" x="603.8" y="311" text-anchor="middle">12/3</text>
-<rect class="dbar" x="615.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2060ms"/>
-<text class="alab" style="animation-delay:2060ms" x="621.5" y="311" text-anchor="middle">12/4</text>
-<rect class="dbar" x="632.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2100ms"/>
-<text class="alab" style="animation-delay:2100ms" x="639.2" y="311" text-anchor="middle">12/5</text>
-<rect class="dbar" x="650.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2140ms"/>
-<text class="alab" style="animation-delay:2140ms" x="656.9" y="311" text-anchor="middle">12/6</text>
-<rect class="dbar" x="668.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2180ms"/>
-<text class="alab" style="animation-delay:2180ms" x="674.6" y="311" text-anchor="middle">12/7</text>
-<rect class="dbar" x="685.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2220ms"/>
-<text class="alab" style="animation-delay:2220ms" x="692.3" y="311" text-anchor="middle">12/8</text>
-<rect class="dbar" x="703.6" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2260ms"/>
-<text class="alab" style="animation-delay:2260ms" x="710.0" y="311" text-anchor="middle">12/9</text>
-<rect class="dbar" x="721.3" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2300ms"/>
-<text class="alab" style="animation-delay:2300ms" x="727.7" y="311" text-anchor="middle">12/10</text>
-<rect class="dbar" x="739.0" y="296.0" width="12.7" height="0.5" fill="url(#gsg)" style="animation-delay:2340ms"/>
-<text class="alab" style="animation-delay:2340ms" x="745.4" y="311" text-anchor="middle">12/11</text>
-<rect class="dbar" x="756.7" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2380ms"/>
-<text class="alab" style="animation-delay:2380ms" x="763.1" y="311" text-anchor="middle">12/12</text>
-<rect class="dbar" x="774.4" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2420ms"/>
-<text class="alab" style="animation-delay:2420ms" x="780.8" y="311" text-anchor="middle">12/13</text>
-<rect class="dbar" x="792.1" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2460ms"/>
-<text class="alab" style="animation-delay:2460ms" x="798.5" y="311" text-anchor="middle">12/14</text>
-<rect class="dbar" x="809.8" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2500ms"/>
-<text class="alab" style="animation-delay:2500ms" x="816.2" y="311" text-anchor="middle">12/15</text>
-<rect class="dbar" x="827.5" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2540ms"/>
-<text class="alab" style="animation-delay:2540ms" x="833.8" y="311" text-anchor="middle">12/16</text>
-<rect class="dbar" x="845.2" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2580ms"/>
-<text class="alab" style="animation-delay:2580ms" x="851.5" y="311" text-anchor="middle">12/17</text>
-<rect class="dbar" x="862.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2620ms"/>
-<text class="alab" style="animation-delay:2620ms" x="869.2" y="311" text-anchor="middle">12/18</text>
-<rect class="dbar" x="880.6" y="267.2" width="12.7" height="28.8" fill="url(#gsg)" style="animation-delay:2660ms"/>
-<text class="alab" style="animation-delay:2660ms" x="886.9" y="311" text-anchor="middle">12/19</text>
-<rect class="dbar" x="898.2" y="296.0" width="12.7" height="0.5" fill="url(#gsg)" style="animation-delay:2700ms"/>
-<text class="alab" style="animation-delay:2700ms" x="904.6" y="311" text-anchor="middle">12/20</text>
-<rect class="dbar" x="915.9" y="281.6" width="12.7" height="14.4" fill="url(#gsg)" style="animation-delay:2740ms"/>
-<text class="alab" style="animation-delay:2740ms" x="922.3" y="311" text-anchor="middle">12/21</text>
-<rect class="dbar" x="933.6" y="296.0" width="12.7" height="0.5" fill="url(#gsg)" style="animation-delay:2780ms"/>
-<text class="alab" style="animation-delay:2780ms" x="940.0" y="311" text-anchor="middle">12/22</text>
-<circle class="roll" cx="37.7" cy="224.0" r="4" fill="#0a5cc2" stroke="#ffffff" stroke-width="2"/>
-<text class="roll" x="50.1" y="227.5" font-size="10" font-weight="600" fill="#424a53" text-anchor="start">11/1 · 5</text>
+<rect class="dbar" x="31.1" y="224.0" width="12.5" height="72.0" fill="#0a5cc2" style="animation-delay:740ms"/>
+<text class="alab" style="animation-delay:740ms" x="37.4" y="311" text-anchor="middle">11/1</text>
+<rect class="dbar" x="48.5" y="267.2" width="12.5" height="28.8" fill="url(#gsg)" style="animation-delay:780ms"/>
+<text class="alab" style="animation-delay:780ms" x="54.7" y="311" text-anchor="middle">11/2</text>
+<rect class="dbar" x="65.8" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:820ms"/>
+<text class="alab" style="animation-delay:820ms" x="72.1" y="311" text-anchor="middle">11/3</text>
+<rect class="dbar" x="83.2" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:860ms"/>
+<text class="alab" style="animation-delay:860ms" x="89.4" y="311" text-anchor="middle">11/4</text>
+<rect class="dbar" x="100.5" y="252.8" width="12.5" height="43.2" fill="url(#gsg)" style="animation-delay:900ms"/>
+<text class="alab" style="animation-delay:900ms" x="106.8" y="311" text-anchor="middle">11/5</text>
+<rect class="dbar" x="117.9" y="252.8" width="12.5" height="43.2" fill="url(#gsg)" style="animation-delay:940ms"/>
+<text class="alab" style="animation-delay:940ms" x="124.2" y="311" text-anchor="middle">11/6</text>
+<rect class="dbar" x="135.3" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:980ms"/>
+<text class="alab" style="animation-delay:980ms" x="141.5" y="311" text-anchor="middle">11/7</text>
+<rect class="dbar" x="152.6" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1020ms"/>
+<text class="alab" style="animation-delay:1020ms" x="158.9" y="311" text-anchor="middle">11/8</text>
+<rect class="dbar" x="170.0" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1060ms"/>
+<text class="alab" style="animation-delay:1060ms" x="176.2" y="311" text-anchor="middle">11/9</text>
+<rect class="dbar" x="187.3" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1100ms"/>
+<text class="alab" style="animation-delay:1100ms" x="193.6" y="311" text-anchor="middle">11/10</text>
+<rect class="dbar" x="204.7" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1140ms"/>
+<text class="alab" style="animation-delay:1140ms" x="210.9" y="311" text-anchor="middle">11/11</text>
+<rect class="dbar" x="222.1" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1180ms"/>
+<text class="alab" style="animation-delay:1180ms" x="228.3" y="311" text-anchor="middle">11/12</text>
+<rect class="dbar" x="239.4" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1220ms"/>
+<text class="alab" style="animation-delay:1220ms" x="245.7" y="311" text-anchor="middle">11/13</text>
+<rect class="dbar" x="256.8" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1260ms"/>
+<text class="alab" style="animation-delay:1260ms" x="263.0" y="311" text-anchor="middle">11/14</text>
+<rect class="dbar" x="274.1" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1300ms"/>
+<text class="alab" style="animation-delay:1300ms" x="280.4" y="311" text-anchor="middle">11/15</text>
+<rect class="dbar" x="291.5" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1340ms"/>
+<text class="alab" style="animation-delay:1340ms" x="297.7" y="311" text-anchor="middle">11/16</text>
+<rect class="dbar" x="308.8" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1380ms"/>
+<text class="alab" style="animation-delay:1380ms" x="315.1" y="311" text-anchor="middle">11/17</text>
+<rect class="dbar" x="326.2" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1420ms"/>
+<text class="alab" style="animation-delay:1420ms" x="332.5" y="311" text-anchor="middle">11/18</text>
+<rect class="dbar" x="343.6" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1460ms"/>
+<text class="alab" style="animation-delay:1460ms" x="349.8" y="311" text-anchor="middle">11/19</text>
+<rect class="dbar" x="360.9" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1500ms"/>
+<text class="alab" style="animation-delay:1500ms" x="367.2" y="311" text-anchor="middle">11/20</text>
+<rect class="dbar" x="378.3" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1540ms"/>
+<text class="alab" style="animation-delay:1540ms" x="384.5" y="311" text-anchor="middle">11/21</text>
+<rect class="dbar" x="395.6" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1580ms"/>
+<text class="alab" style="animation-delay:1580ms" x="401.9" y="311" text-anchor="middle">11/22</text>
+<rect class="dbar" x="413.0" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1620ms"/>
+<text class="alab" style="animation-delay:1620ms" x="419.2" y="311" text-anchor="middle">11/23</text>
+<rect class="dbar" x="430.4" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1660ms"/>
+<text class="alab" style="animation-delay:1660ms" x="436.6" y="311" text-anchor="middle">11/24</text>
+<rect class="dbar" x="447.7" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1700ms"/>
+<text class="alab" style="animation-delay:1700ms" x="454.0" y="311" text-anchor="middle">11/25</text>
+<rect class="dbar" x="465.1" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1740ms"/>
+<text class="alab" style="animation-delay:1740ms" x="471.3" y="311" text-anchor="middle">11/26</text>
+<rect class="dbar" x="482.4" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1780ms"/>
+<text class="alab" style="animation-delay:1780ms" x="488.7" y="311" text-anchor="middle">11/27</text>
+<rect class="dbar" x="499.8" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1820ms"/>
+<text class="alab" style="animation-delay:1820ms" x="506.0" y="311" text-anchor="middle">11/28</text>
+<rect class="dbar" x="517.1" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1860ms"/>
+<text class="alab" style="animation-delay:1860ms" x="523.4" y="311" text-anchor="middle">11/29</text>
+<rect class="dbar" x="534.5" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1900ms"/>
+<text class="alab" style="animation-delay:1900ms" x="540.8" y="311" text-anchor="middle">11/30</text>
+<rect class="dbar" x="551.9" y="296.0" width="12.5" height="0.5" fill="url(#gsg)" style="animation-delay:1940ms"/>
+<text class="alab" style="animation-delay:1940ms" x="558.1" y="311" text-anchor="middle">12/1</text>
+<rect class="dbar" x="569.2" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:1980ms"/>
+<text class="alab" style="animation-delay:1980ms" x="575.5" y="311" text-anchor="middle">12/2</text>
+<rect class="dbar" x="586.6" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2020ms"/>
+<text class="alab" style="animation-delay:2020ms" x="592.8" y="311" text-anchor="middle">12/3</text>
+<rect class="dbar" x="603.9" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2060ms"/>
+<text class="alab" style="animation-delay:2060ms" x="610.2" y="311" text-anchor="middle">12/4</text>
+<rect class="dbar" x="621.3" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2100ms"/>
+<text class="alab" style="animation-delay:2100ms" x="627.5" y="311" text-anchor="middle">12/5</text>
+<rect class="dbar" x="638.7" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2140ms"/>
+<text class="alab" style="animation-delay:2140ms" x="644.9" y="311" text-anchor="middle">12/6</text>
+<rect class="dbar" x="656.0" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2180ms"/>
+<text class="alab" style="animation-delay:2180ms" x="662.3" y="311" text-anchor="middle">12/7</text>
+<rect class="dbar" x="673.4" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2220ms"/>
+<text class="alab" style="animation-delay:2220ms" x="679.6" y="311" text-anchor="middle">12/8</text>
+<rect class="dbar" x="690.7" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2260ms"/>
+<text class="alab" style="animation-delay:2260ms" x="697.0" y="311" text-anchor="middle">12/9</text>
+<rect class="dbar" x="708.1" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2300ms"/>
+<text class="alab" style="animation-delay:2300ms" x="714.3" y="311" text-anchor="middle">12/10</text>
+<rect class="dbar" x="725.4" y="296.0" width="12.5" height="0.5" fill="url(#gsg)" style="animation-delay:2340ms"/>
+<text class="alab" style="animation-delay:2340ms" x="731.7" y="311" text-anchor="middle">12/11</text>
+<rect class="dbar" x="742.8" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2380ms"/>
+<text class="alab" style="animation-delay:2380ms" x="749.1" y="311" text-anchor="middle">12/12</text>
+<rect class="dbar" x="760.2" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2420ms"/>
+<text class="alab" style="animation-delay:2420ms" x="766.4" y="311" text-anchor="middle">12/13</text>
+<rect class="dbar" x="777.5" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2460ms"/>
+<text class="alab" style="animation-delay:2460ms" x="783.8" y="311" text-anchor="middle">12/14</text>
+<rect class="dbar" x="794.9" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2500ms"/>
+<text class="alab" style="animation-delay:2500ms" x="801.1" y="311" text-anchor="middle">12/15</text>
+<rect class="dbar" x="812.2" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2540ms"/>
+<text class="alab" style="animation-delay:2540ms" x="818.5" y="311" text-anchor="middle">12/16</text>
+<rect class="dbar" x="829.6" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2580ms"/>
+<text class="alab" style="animation-delay:2580ms" x="835.8" y="311" text-anchor="middle">12/17</text>
+<rect class="dbar" x="847.0" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2620ms"/>
+<text class="alab" style="animation-delay:2620ms" x="853.2" y="311" text-anchor="middle">12/18</text>
+<rect class="dbar" x="864.3" y="267.2" width="12.5" height="28.8" fill="url(#gsg)" style="animation-delay:2660ms"/>
+<text class="alab" style="animation-delay:2660ms" x="870.6" y="311" text-anchor="middle">12/19</text>
+<rect class="dbar" x="881.7" y="296.0" width="12.5" height="0.5" fill="url(#gsg)" style="animation-delay:2700ms"/>
+<text class="alab" style="animation-delay:2700ms" x="887.9" y="311" text-anchor="middle">12/20</text>
+<rect class="dbar" x="899.0" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2740ms"/>
+<text class="alab" style="animation-delay:2740ms" x="905.3" y="311" text-anchor="middle">12/21</text>
+<rect class="dbar" x="916.4" y="281.6" width="12.5" height="14.4" fill="url(#gsg)" style="animation-delay:2780ms"/>
+<text class="alab" style="animation-delay:2780ms" x="922.6" y="311" text-anchor="middle">12/22</text>
+<rect class="dbar" x="933.8" y="296.0" width="12.5" height="0.5" fill="url(#gsg)" style="animation-delay:2820ms"/>
+<text class="alab" style="animation-delay:2820ms" x="940.0" y="311" text-anchor="middle">12/23</text>
+<circle class="roll" cx="37.4" cy="224.0" r="4" fill="#0a5cc2" stroke="#ffffff" stroke-width="2"/>
+<text class="roll" x="49.6" y="227.5" font-size="10" font-weight="600" fill="#424a53" text-anchor="start">11/1 · 5</text>
 <text class="ok" style="animation-delay:1.3s" x="20" y="328">[ OK ] busiest 11/1 · 5 contributions · PRs opened 1 · regen daily by CI</text>
 <rect class="cur" x="932.5" y="315" width="7.5" height="14" fill="#1a7f37"/>
 </svg>
