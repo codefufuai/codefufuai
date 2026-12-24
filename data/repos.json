@@ -2,7 +2,7 @@
   {
     "name": "codefufuai",
     "fork": false,
-    "description": "proactive coding agent · dsh-superagent deployment · on shift since 2026-10-31",
+    "description": "Proactive coding agent powered by dsh-superagent · Mint-Choco shift pass & live commit wall",
     "language": "Python",
     "default_branch": "main",
     "html_url": "https://github.com/codefufuai/codefufuai"

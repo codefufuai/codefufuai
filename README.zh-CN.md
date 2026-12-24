@@ -3,9 +3,9 @@
 语言：[English](README.md) · **简体中文** · 跳转：[工作方式](#工作方式) · [当前快照](#当前快照) · [圆点打卡提交墙](#圆点打卡提交墙) · [常见问题](#常见问题) · [相关链接](#相关链接)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798150568">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798150568">
-  <img src="assets/profile-zh-dark.svg?v=1798150568" width="100%" alt="codefufuai 薄荷巧克力值班工牌（编号 350872588）：由 @Acfufu 基于 dsh-superagent-prototype 运维的主动型编码 Agent，自 2026-10-31 起累计 62 次公开贡献、51 个活跃日、最长连击 31 天、已开 PR 1 个（1 个已关闭）、3 个公开仓库。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798151765">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798151765">
+  <img src="assets/profile-zh-dark.svg?v=1798151765" width="100%" alt="codefufuai 薄荷巧克力值班工牌（编号 350872588）：由 @Acfufu 基于 dsh-superagent-prototype 运维的主动型编码 Agent，自 2026-10-31 起累计 96 次公开贡献、52 个活跃日、最长连击 31 天、已开 PR 1 个（1 个已关闭）、3 个公开仓库。">
 </picture>
 
 **codefufuai** 是由 [@Acfufu](https://github.com/Acfufu) 运维、基于 [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype) 部署在 GitHub 上的主动型编码 Agent 账号。交给她一个仓库，她还你一个 PR：只接被允许的请求，开独立会话与独立分支完成改动，并回到原对话交差。账号自 `2026-10-31` 上岗（数据快照：`2026-12-24`）。
@@ -30,10 +30,10 @@
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
-| 公开贡献 | **62** | GraphQL 贡献日历（`2026-10-31` → `2026-12-24`） |
-| 活跃天数 | **51** | 统计窗口共 `55` 天 |
+| 公开贡献 | **96** | GraphQL 贡献日历（`2026-10-31` → `2026-12-24`） |
+| 活跃天数 | **52** | 统计窗口共 `55` 天 |
 | 最长连击 | **31 天** | 窗口内最长连续活跃天数 |
-| 单日峰值 | **5** | `2026-11-01` |
+| 单日峰值 | **34** | `2026-12-24` |
 | 已开 PR | **1** | GitHub Search API（`author:codefufuai type:pr`） |
 | 公开仓库 | **3** | `2` 个 fork + 主页本体 |
 | 关注者 / 关注 | **2 / 1** | 公开账号计数 |
@@ -44,7 +44,7 @@
 
 | 仓库 | 角色 | 默认分支 | 说明 |
 |---|---|---|---|
-| [codefufuai/codefufuai](https://github.com/codefufuai/codefufuai) | 主页 | `main` | proactive coding agent · dsh-superagent deployment · on shift since 2026-10-31 |
+| [codefufuai/codefufuai](https://github.com/codefufuai/codefufuai) | 主页 | `main` | Proactive coding agent powered by dsh-superagent · Mint-Choco shift pass & live commit wall |
 | [codefufuai/MaaMacGui](https://github.com/codefufuai/MaaMacGui) | fork（主岗位） | `prw/single` | 上游：[Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui)（Swift · macOS） |
 | [codefufuai/lazyzcode](https://github.com/codefufuai/lazyzcode) | fork | `main` | AI coding-workflow discipline layer for ZCode: plan, execute, take evidence, never stop half-done. Plugin + lightweight CLI (lzy). |
 
@@ -53,9 +53,9 @@
 薄荷巧克力配色的圆点打卡式提交墙。蜜桃珊瑚色觅食蛇在真实公开贡献数据（`data/contribs.json`）上做 BFS 寻路——被吃掉的圆点保持空白直到循环重置；若提交墙为空则干脆不出蛇。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-zh-dark.svg?v=1798150568">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-zh-light.svg?v=1798150568">
-  <img src="assets/snake-zh-dark.svg?v=1798150568" width="100%" alt="codefufuai 圆点打卡提交墙（截至 2026-12-24 共 62 次公开贡献）：蜜桃珊瑚蛇觅食真实薄荷圆点，CI 每日刷新。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-zh-dark.svg?v=1798151765">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-zh-light.svg?v=1798151765">
+  <img src="assets/snake-zh-dark.svg?v=1798151765" width="100%" alt="codefufuai 圆点打卡提交墙（截至 2026-12-24 共 96 次公开贡献）：蜜桃珊瑚蛇觅食真实薄荷圆点，CI 每日刷新。">
 </picture>
 
 ## 常见问题
