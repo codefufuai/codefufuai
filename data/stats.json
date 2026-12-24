@@ -1,1 +1,12 @@
-{"prs_opened": 1}
+{
+  "prs_opened": 1,
+  "prs": [
+    {
+      "number": 30,
+      "title": "[DO NOT MERGE] External-owner fork CI acceptance",
+      "state": "closed",
+      "url": "https://github.com/Acfufu/lazyzcode/pull/30",
+      "repo": "Acfufu/lazyzcode"
+    }
+  ]
+}

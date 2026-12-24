@@ -1,25 +1,16 @@
 #!/usr/bin/env python3
-"""Refresh all of codefufuai's cards from live GitHub data — her daemon.
+"""Refresh all of codefufuai's cards and bilingual READMEs from live public GitHub data.
 
-The operator runs token-stats locally as a daemon; she lives on GitHub, so
-her daemon is this script on a cron. Steps:
-
-1. fetch her contribution wall (GraphQL contributionsCollection) →
-   data/contribs.json — the snake card's meal, literally 她自己的提交墙
-2. count her authored PRs (search API) → data/stats.json — feeds the
-   profile card's "PRs opened" line
-3. fetch her public profile facts (REST /users/{owner}) → data/user.json —
-   feeds the stats card's repos/followers blocks
-4. regenerate the snake card, the profile card and the stats card (all
-   theme/language variants) into assets/
-5. bump the README ?v= cache-bust params
-
-Git commit/push is the caller's job (the workflow does it); this script
-only writes files. Runs locally too (any authenticated gh).
+Single-source pipeline (Docs as Code):
+1. Fetch public contribution wall (GraphQL contributionCalendar) → data/contribs.json
+2. Fetch authored PR count + recent summary (Search API) → data/stats.json
+3. Fetch public profile facts (REST /users/{owner}) → data/user.json
+4. Fetch public repo list (REST /users/{owner}/repos) → data/repos.json
+5. Regenerate Mint-Choco Duty Badge (4 SVGs) + Punch-Card Snake (4 SVGs)
+6. Regenerate README.md and README.zh-CN.md from the same data/*.json snapshot
 """
 import json
 import os
-import re
 import subprocess
 import sys
 import time
@@ -46,29 +37,51 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
 
     cal = gh("api", "graphql", "-f", f"query={CALENDAR_QUERY}", "-f", f"l={owner}")
-    (DATA / "contribs.json").write_text(cal)
+    (DATA / "contribs.json").write_text(cal, encoding="utf-8")
 
-    # search API: PRs she authored, any state (防限流：单请求取 total_count)
-    res = json.loads(gh("api", f"search/issues?q=author:{owner}+type:pr&per_page=1"))
-    stats = {"prs_opened": res["total_count"]}
-    (DATA / "stats.json").write_text(json.dumps(stats) + "\n")
+    # Search API: single request for total_count + up to 5 latest authored PRs
+    res = json.loads(gh("api", f"search/issues?q=author:{owner}+type:pr&sort=created&order=desc&per_page=5"))
+    prs = []
+    for item in res.get("items", []):
+        repo_url = item.get("repository_url", "")
+        repo_name = "/".join(repo_url.rstrip("/").split("/")[-2:]) if repo_url else ""
+        prs.append({
+            "number": item.get("number"),
+            "title": item.get("title", ""),
+            "state": item.get("state", "unknown"),
+            "url": item.get("html_url", ""),
+            "repo": repo_name,
+        })
+    stats = {"prs_opened": res["total_count"], "prs": prs}
+    (DATA / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # REST profile facts for the stats card (public_repos, followers)
-    (DATA / "user.json").write_text(gh("api", f"users/{owner}"))
+    # REST profile facts
+    (DATA / "user.json").write_text(gh("api", f"users/{owner}"), encoding="utf-8")
 
-    subprocess.run([sys.executable, str(HERE / "gen_snake_card.py")], check=True)
-    subprocess.run([sys.executable, str(HERE / "gen_codefufuai_card.py"),
-                    "--stats-json", str(DATA / "stats.json")], check=True)
-    subprocess.run([sys.executable, str(HERE / "gen_stats_card.py")], check=True)
+    # REST public repositories (compact, deterministic fields)
+    raw_repos = json.loads(gh("api", f"users/{owner}/repos?per_page=100&sort=updated"))
+    repos = [
+        {
+            "name": r["name"],
+            "fork": bool(r.get("fork")),
+            "description": r.get("description"),
+            "language": r.get("language"),
+            "default_branch": r.get("default_branch", "main"),
+            "html_url": r.get("html_url"),
+        }
+        for r in raw_repos
+        if not r.get("private")
+    ]
+    repos.sort(key=lambda r: (bool(r["fork"]), r["name"].lower()))
+    (DATA / "repos.json").write_text(json.dumps(repos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     v = int(time.time())
-    for name in ("README.md", "README.zh-CN.md"):
-        p = ROOT / name
-        if p.exists():
-            p.write_text(re.sub(r"\?v=\d+", f"?v={v}", p.read_text()))
-    print(f"refreshed: wall total="
-          f"{json.loads(cal)['data']['user']['contributionsCollection']['contributionCalendar']['totalContributions']}"
-          f", prs_opened={stats['prs_opened']}, README v={v}")
+    subprocess.run([sys.executable, str(HERE / "gen_codefufuai_card.py")], check=True)
+    subprocess.run([sys.executable, str(HERE / "gen_snake_card.py")], check=True)
+    subprocess.run([sys.executable, str(HERE / "gen_readmes.py"), "--version", str(v)], check=True)
+
+    total = json.loads(cal)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+    print(f"refreshed: wall total={total}, prs_opened={stats['prs_opened']}, repos={len(repos)}, v={v}")
 
 
 if __name__ == "__main__":

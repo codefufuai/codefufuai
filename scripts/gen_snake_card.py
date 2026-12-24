@@ -1,90 +1,34 @@
 #!/usr/bin/env python3
-"""Generate assets/snake{,-zh}-{dark,light}.svg — codefufuai's commit-wall snake.
+"""Generate assets/snake{,-zh}-{dark,light}.svg — Mint-Choco Punch-Card Snake.
 
-The operator's token dashboard (token-stats.py in the profile repo) runs a
-blue snake that really eats the TOKEN ACTIVITY heatmap; this card ports that
-mechanism wholesale — plan_snake_route() verbatim (BFS foraging: nearest
-food first, darker cells on tie, body as obstacle, safe_step anti-trap,
-tail-chase escape), the pops-replay occupancy simulation (never slice the
-route — tail-ride steps make the body a non-contiguous set), the per-cell
-fill keyframes with the escape ghost ramp and the amber swap flash, the
-prefix-sum relay counter, 10 steps/s with a 2.6s end pause, and the
-prefers-reduced-motion collapse. What changes is the meal: instead of token
-days, the grid is HER OWN GitHub contribution wall (GraphQL
-contributionsCollection, fetched by refresh_cards.py into data/contribs.json)
-in GitHub-green semantics — the wall every visitor recognizes — while the
-snake stays the family blue.
-
-Fasting is honest: an empty wall renders NO snake (真吃 or nothing) — just
-the static grid, a blinking [FAST] tag and "$ commits eaten: 0". The first
-contribution she lands becomes food. The dashed birth marker pins the day
-the account was created; as the rolling year window slides, it drifts left.
-
---calendar defaults to data/contribs.json; --freeze T pins every animation
-to t=T s (paused + negative delay) for screenshot forensics.
+Ports the verbatim BFS foraging engine (plan_snake_route + pops-replay body
+occupancy simulation) onto the Mint-Choco Shift Pass visual language:
+- Warm cream / dark mocha card with circular punch-card contribution dots
+- Mint-aqua contribution levels (0..4) + peach-coral foraging snake
+- Zero bare `text {}` CSS rule (fixes SVG presentation attribute override bugs)
+- Fixed `.num` CSS syntax (removed legacy double-brace typo)
+- In-place odometer counter that never collides with its label or the legend
+- Fasting honesty: an empty wall renders NO snake, just static dots + 0
+- prefers-reduced-motion stops all animation and pins the final count visible
 """
 import argparse
-import getpass
 import json
 import sys
-import tempfile
 from collections import deque
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import card_theme as ct  # noqa: E402
 
 
-def resolve_assets():
-    """assets dir, relative to this script's repo root (scripts/..). Inside
-    the operator's profile repo this script lives at codefufuai/scripts/, so
-    ROOT is already the staging dir; the guard below only matters for the
-    family's own generators (same tripwire: family gen script present)."""
-    if (ROOT / "scripts" / "gen_acfufu_card.py").exists():
-        return ROOT / "codefufuai" / "assets"
-    return ROOT / "assets"
-
-
-CACHE = Path(tempfile.gettempdir()) / f"dahan-replica-cache-{getpass.getuser()}"
-
-W = 960
-CARD_X, CARD_W, R = 4, 952, 12
-TB_H = 38
-
-MONO = "'Plex',ui-monospace,'SF Mono',Menlo,Consolas,monospace"
-
-DARK = dict(bg="#0a0e14", titlebar="#111826", border="#22406a",
-            text="#e6edf3", text2="#c9d1d9", muted="#6e7f95", faint="#57606a",
-            user="#58a6ff", liv="#f0d861", acc="#f59e0b",
-            snake=("#c9e4ff", "#79c0ff", "#58a6ff"), snake_tail=("#4485d4", "#3a6cb0"),
-            HM=["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"])
-LIGHT = dict(DARK, bg="#ffffff", titlebar="#f6f8fa", border="#a9c4e4",
-             text="#1f2328", text2="#424a53", muted="#8c9bb0", faint="#8c959f",
-             user="#0969da", liv="#9a6700", acc="#b45309",
-             snake=("#54aeff", "#0a5cc2", "#0969da"), snake_tail=("#3d8ae0", "#79b3ec"),
-             HM=["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"])
-
-# count → 0-4 level (GitHub-semantic; her counts stay small for a long time)
 def level(n):
     return 0 if n <= 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 9 else 4
 
 
-# ---- foraging path: ported verbatim from the operator's token-stats.py -----
+# ---- foraging path: preserved verbatim from the original engine ------------
 def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
-    """觅食式路径：像玩家操纵的蛇逐格狩猎，而不是固定扫描线。
-
-    cells: {(col,row): 亮度级别}，只含真实渲染的格子，级别>0 视为食物。
-    每轮选目标：离蛇头最近者优先、同距偏好更暗的格子（亮度进排序键是 +2*级别
-    惩罚——亮格留到最后被吃，与热力图衰减层次一致）；对前 24 个候选逐个
-    BFS 最短路（蛇身为障碍），走过去途中每吃一格身体长一节。每步落子前
-    检查"走完后尾巴仍可达"（BFS 头→尾）防自困；被自己围死时改追尾巴
-    腾空间。上限 cap 从大到小搜索，取还能吃完全盘的最大身长。
-
-    返回 (route, eats, growth, pops, left)：route 为逐格坐标序列；eats 为
-    [(route 下标, 格子)]；growth 为触发长节的 route 下标；pops[s] 为第 s 步
-    弹出的尾节数（0/1，踩尾原步与普通挪动都会弹尾，渲染器据此重放蛇身）；
-    left 为没吃到的食物数（0 = 全清）。棋盘无食物时返回 None。
-    """
+    """BFS foraging path: hunt nearest food (darker tie-break), avoid self-traps."""
     food = {cr for cr, lev in cells.items() if lev > 0}
     if not food:
         return None
@@ -129,7 +73,6 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
         def step_to(cr):
             removed = 0
             if cr == body[0] and cr not in remaining:
-                # 踩尾原步：先弹尾再进格，保持 occupied 与 body 同步
                 occupied.discard(body.popleft())
                 removed = 1
             route.append(cr)
@@ -146,12 +89,11 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
         eat(start)
 
         def safe_step(cr):
-            # 长身后尾巴必须仍可达，否则这步会把路走死
             if len(body) < 8:
                 return True
             new_occ = set(occupied) | {cr}
             new_tail = body[0]
-            if cr not in remaining:  # 只有吃格子才净长一节
+            if cr not in remaining:
                 new_occ.discard(body[0])
                 new_tail = body[1] if len(body) > 1 else cr
             return bfs(cr, new_tail, new_occ - {new_tail, cr}) is not None
@@ -179,8 +121,6 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
                 if not aborted:
                     stuck = 0
                     continue
-            # 被围：追尾巴一步步退，尾巴挪开就腾出空间。
-            # 踩尾格合法（尾巴同拍挪走，尾格必非食物、不会长身），死角全靠它脱困。
             stuck += 1
             if stuck > 400:
                 break
@@ -188,13 +128,18 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
             tail = body[0]
             tpath = bfs(head, tail, (occupied - {head}) - {tail})
             nxt = None
-            if tpath and len(tpath) > 1 and (tpath[1] == tail or tpath[1] not in occupied) and safe_step(tpath[1]):
+            if (
+                tpath
+                and len(tpath) > 1
+                and (tpath[1] == tail or tpath[1] not in occupied)
+                and safe_step(tpath[1])
+            ):
                 nxt = tpath[1]
             else:
                 free = [nb for nb in neighbors(head) if nb not in occupied or nb == tail]
                 safe = [nb for nb in free if safe_step(nb)]
                 pool = safe or free
-                if pool:  # 哪边空间大往哪边挪
+                if pool:
                     nxt = max(pool, key=lambda cr: sum(1 for n2 in neighbors(cr) if n2 not in occupied))
             if nxt is None:
                 break
@@ -209,156 +154,121 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
     return route, eats, growth, pops, left
 
 
-# ---- card ------------------------------------------------------------------
-
-NC = 8          # relay counter segments
-LBL_W = 140     # "$ commits eaten:" label width before the relay segments
-SPS, PAUSE = 10, 26  # 10 格/秒；片尾停 2.6s 让吃空的棋盘和满格计数停留
-CELL, GAP = 12, 4
-PITCH = CELL + GAP
+# ---- layout constants ------------------------------------------------------
+W = 960
+CARD_X, CARD_Y, CARD_W, R = 8, 6, 944, 20
+HDR_H = 46
 COLS = 53
-BORN = "2026-10-31"  # account created (GitHub API)
+DIA = 12
+RAD = DIA / 2
+GAP = 4
+PITCH = DIA + GAP
+GRID_W = COLS * PITCH - GAP  # 844
+GRID_H = 7 * PITCH - GAP     # 108
+GX = (W - GRID_W) // 2       # 58
+GY = CARD_Y + HDR_H + 30     # 82
+BORN = "2026-10-31"
+SPS, PAUSE = 10, 26          # 10 cells/sec + 2.6s rest frame
+NC = 8                       # odometer checkpoints
 
 STR = {
     "en": dict(
-        aria="codefufuai contribution snake card",
-        cmd="tail -f /var/log/contribs", cap="her own commit wall",
-        eaten_lbl="$ commits eaten:",
-        live_note="[LIVE] ci on · wall refreshed daily",
-        fast_note="[FAST] wall is empty · her first landed commit becomes food",
-        born="born 2026-10-31", less="Less", more="More",
+        aria=(
+            "codefufuai punch-card contribution wall ({total} contributions, "
+            "latest {snap}): peach-coral snake foraging real mint dots."
+        ),
+        title="Punch-Card Contribution Wall",
+        subtitle="forages real public commits · mint-choco edition",
+        pill_live="{total} COMMITS · LIVE",
+        pill_fast="EMPTY WALL · FASTING",
+        eaten_lbl="Commits eaten:",
+        live_note="CI refreshed daily · peach snake eats real mint dots",
+        fast_note="Wall is empty · first landed commit becomes food",
+        born="born {born}",
+        less="Less",
+        more="More",
     ),
     "zh": dict(
-        aria="codefufuai 提交墙贪吃蛇卡",
-        cmd="tail -f /var/log/contribs", cap="她自己的提交墙",
-        eaten_lbl="$ 吃掉的 commit：",
-        live_note="[LIVE] CI 在跑 · 提交墙每日刷新",
-        fast_note="[FAST] 墙还是空的 · 她落下的第一个 commit 就是食物",
-        born="出生 2026-10-31", less="少", more="多",
+        aria=(
+            "codefufuai 圆点打卡提交墙（共 {total} 次公开贡献，"
+            "快照至 {snap}）：蜜桃珊瑚蛇觅食真实薄荷圆点。"
+        ),
+        title="圆点打卡提交墙",
+        subtitle="只吃真实公开提交 · 薄荷巧克力版",
+        pill_live="{total} 次贡献 · 在岗",
+        pill_fast="空墙 · 禁食中",
+        eaten_lbl="已吃提交：",
+        live_note="CI 每日刷新 · 蜜桃珊瑚蛇只吃真实薄荷圆点",
+        fast_note="墙还是空的 · 落下的第一个提交就是食物",
+        born="出生 {born}",
+        less="少",
+        more="多",
     ),
 }
 
 
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def font_face_css():
-    parts = []
-    for weight, name in (("normal", "reg"), ("bold", "bold")):
-        for base in (CACHE, ROOT / "assets" / "gen-cache"):
-            p = base / f"plex-{name}.b64"
-            if p.exists():
-                parts.append(f"@font-face{{font-family:'Plex';font-style:normal;"
-                             f"font-weight:{weight};"
-                             f"src:url(data:font/truetype;base64,{p.read_text().strip()})"
-                             f" format('truetype');}}")
-                break
-    return "".join(parts)
-
-
 def load_calendar(path):
-    """data/contribs.json = GraphQL contributionsCollection.contributionCalendar
-    (refresh_cards.py fetches it). Missing file → empty wall (offline-safe)."""
-    if not path.exists():
-        print(f"[warn] {path} missing — rendering an empty wall", file=sys.stderr)
-        return {}
-    d = json.loads(path.read_text())
-    if "data" in d:  # raw GraphQL envelope
-        d = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    p = Path(path)
+    if not p.exists():
+        print(f"[warn] {p} missing — rendering an empty wall", file=sys.stderr)
+        return {}, BORN
+    d = json.loads(p.read_text(encoding="utf-8"))
+    born = BORN
+    if "data" in d:
+        u = d["data"]["user"]
+        born = u.get("createdAt", BORN)[:10]
+        d = u["contributionsCollection"]["contributionCalendar"]
     out = {}
     for w in d.get("weeks", []):
         for day in w.get("contributionDays", []):
-            out[day["date"]] = day.get("contributionCount", 0)
-    return out
+            out[day["date"][:10]] = day.get("contributionCount", 0)
+    return out, born
 
 
-def build(theme, zh=False, freeze=None, cal=None):
-    C = LIGHT if theme == "light" else DARK
+def build(theme, zh=False, freeze=None, cal=None, born=BORN):
+    C = ct.LIGHT if theme == "light" else ct.DARK
     T = STR["zh"] if zh else STR["en"]
-    today = date.today()
-    born = date.fromisoformat(BORN)
 
-    # grid geometry: 53 columns centered
-    grid_w = COLS * PITCH - GAP
-    gx = (W - grid_w) // 2
-    gy = TB_H + 26
-    grid_h = 7 * PITCH - GAP
+    if cal is None:
+        cal, born = load_calendar(ct.DATA / "contribs.json")
 
-    # days on the wall: {(col,row): level}; future days of the current week
-    # are not rendered (grid ends short, like GitHub's own partial column)
-    cal = cal if cal is not None else load_calendar(ASSETS.parent / "data" / "contribs.json")
-    start = today - timedelta(days=52 * 7 + (today.weekday() + 1) % 7)
+    anchor = max((date.fromisoformat(k) for k in cal), default=date.today())
+    born_d = date.fromisoformat(born)
+    start = anchor - timedelta(days=52 * 7 + (anchor.weekday() + 1) % 7)
+
     cells, counts = {}, {}
     for i in range(COLS):
         for row in range(7):
             dd = start + timedelta(days=i * 7 + row)
-            if dd > today:
+            if dd > anchor:
                 break
-            lev = level(cal.get(dd.isoformat(), 0))
-            cells[(i, row)] = lev
-            counts[(i, row)] = cal.get(dd.isoformat(), 0)
+            cnt = cal.get(dd.isoformat(), 0)
+            cells[(i, row)] = level(cnt)
+            counts[(i, row)] = cnt
 
-    born_col = next((i for i in range(COLS)
-                     if start + timedelta(days=i * 7) <= born < start + timedelta(days=i * 7 + 7)), None)
+    total_commits = sum(counts.values())
+    born_col = next(
+        (i for i in range(COLS) if start + timedelta(days=i * 7) <= born_d < start + timedelta(days=i * 7 + 7)),
+        None,
+    )
 
-    H = TB_H + 26 + grid_h + 30 + 18 + 16
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
-         f'role="img" aria-label="{esc(T["aria"])}">']
-    s.append(f"<style>{font_face_css()}\n"
-             f"    text {{ font-family:{MONO}; font-size:15px; }}\n"
-             + "".join(f"    .h{k} {{ fill: {c}; }}\n" for k, c in enumerate(C["HM"]))
-             + "    .num {{ font-variant-numeric: tabular-nums; }}\n"
-             + "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }\n"
-             + "</style>")
-    s.append(f'<rect x="{CARD_X}" y="0" width="{CARD_W}" height="{H}" rx="{R}" '
-             f'fill="{C["bg"]}" stroke="{C["border"]}"/>')
-    s.append(f'<rect x="{CARD_X}" y="0" width="{CARD_W}" height="{TB_H}" rx="{R}" '
-             f'fill="{C["titlebar"]}" stroke="{C["border"]}"/>')
-    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
-        s.append(f'<circle cx="{24 + i * 18}" cy="19" r="5.5" fill="{c}"/>')
-    s.append(f'<text x="86" y="25.2">'
-             f'<tspan fill="{C["user"]}" font-weight="700">codefufuai@farrell-z</tspan>'
-             f'<tspan fill="{C["muted"]}"> ~ % </tspan>'
-             f'<tspan fill="{C["text"]}">{esc(T["cmd"])}</tspan></text>')
-    s.append(f'<text x="{CARD_X + CARD_W - 20}" y="25.2" fill="{C["muted"]}" '
-             f'text-anchor="end">{esc(T["cap"])}</text>')
+    CARD_H = HDR_H + 30 + GRID_H + 74
+    H = CARD_Y + CARD_H + 6
 
-    # month labels: column whose first day starts a new month, ≥3 cols apart
-    last_m, last_lab_col = None, -9
-    mon = (lambda m: f"{m} 月") if zh else (lambda m: date(2024, m, 1).strftime("%b"))
-    for i in range(COLS):
-        dd = start + timedelta(days=i * 7)
-        if dd > today:
-            break
-        if dd.month != last_m and i - last_lab_col >= 3:
-            s.append(f'<text x="{gx + i * PITCH}" y="{gy - 8}" font-size="8.5" '
-                     f'fill="{C["faint"]}">{esc(mon(dd.month))}</text>')
-            last_m, last_lab_col = dd.month, i
-        elif dd.month != last_m:
-            last_m = dd.month
-
-    # birth marker: dashed blue line through the creation column
-    if born_col is not None:
-        bx = gx + born_col * PITCH - 2
-        s.append(f'<line x1="{bx}" y1="{gy - 3}" x2="{bx}" y2="{gy + grid_h + 3}" '
-                 f'stroke="{C["user"]}" stroke-dasharray="3 4" opacity="0.75"/>')
-
-    # ---- the meal: plan + render (真吃：无食物则无蛇) ----
     plan = plan_snake_route(cells)
-    route, eats, growth, pops = plan[:4] if plan else ([], [], [], [])
+    route, eats, _growth, pops = plan[:4] if plan else ([], [], [], [])
     n = len(route)
-    total = n + PAUSE
-    dur = total / SPS
+    total_steps = n + PAUSE
+    dur = total_steps / SPS
 
     def pct(x):
-        return round(x / total * 100, 3)
+        return round(x / total_steps * 100.0, 3)
 
-    css = []
+    intervals = {}
+    anim_css = []
+    pre = [0]
     if n:
-        # 占用模拟 → 每格被蛇身占据的时间区间（按 pops 重放真实蛇身，
-        # 踩尾原步会让蛇身不再是 route 的连续切片，不能按切片偷懒）
-        intervals, open_iv = {}, {}
+        open_iv = {}
         body, prev = deque(), set()
         swaps = []
         for st in range(n):
@@ -374,19 +284,21 @@ def build(theme, zh=False, freeze=None, cal=None):
                 intervals.setdefault(cr, []).append((open_iv.pop(cr), st))
             prev = cur
         for cr, s0 in open_iv.items():
-            intervals.setdefault(cr, []).append((s0, total))
+            intervals.setdefault(cr, []).append((s0, total_steps))
 
         eaten_at = {cr: st for st, cr in eats}
         snk_head, snk_flash, snk_body = C["snake"]
         snk_old1, snk_old2 = C["snake_tail"]
-        RAMP = ((1, snk_flash), (5, snk_body), (13, snk_old1), (26, snk_old2))
-        bg_hex = C["bg"]
+        ramp_normal = ((1, snk_flash), (5, snk_body), (13, snk_old1), (26, snk_old2))
+        bg_hex = C["paper"]
 
-        def _ghost(c, k=0.45):
-            return "#" + "".join(f"{round(int(c[i:i + 2], 16) * (1 - k) + int(bg_hex[i:i + 2], 16) * k):02x}"
-                                 for i in (1, 3, 5))
+        def _ghost(col, k=0.45):
+            return "#" + "".join(
+                f"{round(int(col[idx:idx + 2], 16) * (1 - k) + int(bg_hex[idx:idx + 2], 16) * k):02x}"
+                for idx in (1, 3, 5)
+            )
 
-        ramp_ghost = tuple((age, _ghost(col)) for age, col in RAMP)
+        ramp_ghost = tuple((age, _ghost(col)) for age, col in ramp_normal)
         runs = []
         for st in swaps:
             if runs and st - runs[-1][1] <= 3:
@@ -408,7 +320,7 @@ def build(theme, zh=False, freeze=None, cal=None):
                 pa = pct(a)
                 stops.append((max(pa - 0.05, 0.0), None))
                 stops.append((pa, snk_head))
-                ramp = ramp_ghost if _in_escape(a, b) else RAMP
+                ramp = ramp_ghost if _in_escape(a, b) else ramp_normal
                 for age, col in ramp:
                     if a + age < b:
                         stops.append((pct(a + age), col))
@@ -416,141 +328,204 @@ def build(theme, zh=False, freeze=None, cal=None):
                     ps = pct(x)
                     stops.append((max(ps - 0.05, 0.0), None))
                     stops.append((ps, snk_head))
-                    ramp2 = ramp_ghost if _in_escape(x, x + 1) else RAMP
+                    ramp2 = ramp_ghost if _in_escape(x, x + 1) else ramp_normal
                     for age, col in ramp2:
                         if x + age < b:
                             stops.append((pct(x + age), col))
-                if b < total:
+                if b < total_steps:
                     pb = pct(b)
                     stops.append((max(pb - 0.05, 0.0), None))
                     stops.append((pb, post))
             frames, last = [], base
             for p, col in stops:
                 if col is None:
-                    frames.append(f"{p:.3f}% {{ fill:{last}; }}")
+                    frames.append(f"{p:.3f}%{{fill:{last};}}")
                 else:
-                    frames.append(f"{p:.3f}% {{ fill:{col}; }}")
+                    frames.append(f"{p:.3f}%{{fill:{col};}}")
                     last = col
-            frames.append(f"100% {{ fill:{last}; }}")
-            anims = f"k{cls} {dur:.1f}s linear infinite"
+            frames.append(f"100%{{fill:{last};}}")
+            anims = f"k{cls} {dur:.2f}s linear infinite"
             if swap_hits:
                 pts = [(0.0, "transparent")]
                 for x in swap_hits:
                     pts.append((max(pct(x) - 0.10, 0.0), "transparent"))
-                    pts.append((pct(x), f"{C['acc']}; stroke-width: 2"))
+                    pts.append((pct(x), f"{C['acc']};stroke-width:2"))
                     pts.append((min(pct(x) + 0.12, 99.99), "transparent"))
-                kf = " ".join(f"{p:.3f}% {{ stroke: {c2}; }}" for p, c2 in pts)
-                css.append(f"@keyframes s{cls} {{ {kf} }}")
-                anims += f", s{cls} {dur:.1f}s linear infinite"
-            css.append(f"@keyframes k{cls} {{ {' '.join(frames)} }}\n"
-                       f".{cls} {{ animation: {anims}; }}")
+                kf = " ".join(f"{p:.3f}%{{stroke:{c2};}}" for p, c2 in pts)
+                anim_css.append(f"@keyframes s{cls}{{{kf}}}")
+                anims += f",s{cls} {dur:.2f}s linear infinite"
+            anim_css.append(f"@keyframes k{cls}{{{''.join(frames)}}} .{cls}{{animation:{anims};}}")
 
-        # "$ commits eaten" 前缀和沿新路由累计
-        pre, run = [0], 0
+        run = 0
         for st, cr in enumerate(route):
             if eaten_at.get(cr) == st:
                 run += counts[cr]
             pre.append(run)
-        seg_w = (grid_w - LBL_W - 12) / NC
-        nc = min(NC, n)  # degenerate meals (n < NC) still get a clean relay
+        nc = min(NC, n)
         for k in range(nc):
             i0, i1 = round(k * n / nc), round((k + 1) * n / nc)
             if i1 <= i0:
                 continue
             a, b = pct(i0), pct(i1)
             if i1 >= n:
-                frames = f"0% {{ opacity:0; }} {a:.3f}% {{ opacity:1; }} 100% {{ opacity:1; }}"
+                frames = f"0%{{opacity:0;}} {a:.3f}%{{opacity:1;}} 100%{{opacity:1;}}"
             else:
-                frames = f"0% {{ opacity:0; }} {a:.3f}% {{ opacity:1; }} {b:.3f}%,100% {{ opacity:0; }}"
-            css.append(f"@keyframes r{k} {{ {frames} }}\n"
-                       f".r{k} {{ opacity:0; animation: r{k} {dur:.1f}s steps(1,end) infinite; }}")
+                frames = f"0%{{opacity:0;}} {a:.3f}%{{opacity:1;}} {b:.3f}%,100%{{opacity:0;}}"
+            anim_css.append(
+                f"@keyframes r{k}{{{frames}}} .r{k}{{opacity:0;animation:r{k} {dur:.2f}s steps(1,end) infinite;}}"
+            )
 
     if freeze is not None:
-        css.append(f"* {{ animation-play-state: paused !important; "
-                   f"animation-delay: -{freeze:.2f}s !important; }}")
-    if css:
-        s.append(f"<style>{''.join(css)}</style>")
+        anim_css.append(
+            f"*{{animation-play-state:paused !important;animation-delay:-{freeze:.2f}s !important;}}"
+        )
 
-    # cells (base fill; animated class overrides when the snake passes)
-    for (i, row), lev in sorted(cells.items()):
-        cls = f"m{i}_{row}" if n and (i, row) in (intervals if n else {}) else f"h{lev}"
-        s.append(f'<rect x="{gx + i * PITCH}" y="{gy + row * PITCH}" width="{CELL}" '
-                 f'height="{CELL}" rx="2" class="{cls}" fill="{C["HM"][lev]}"/>')
+    hm_rules = "\n".join(f".h{k}{{fill:{col};}}" for k, col in enumerate(C["HM"]))
+    css = f"""{ct.font_face_css()}
+.sn-title {{ font-family:{ct.SANS}; font-size:15px; font-weight:800; fill:{C["ink"]}; }}
+.sn-sub   {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:500; fill:{C["muted"]}; }}
+.sn-pill  {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:700; fill:{C["ink"]}; letter-spacing:0.6px; }}
+.sn-mon   {{ font-family:{ct.MONO}; font-size:9.5px; font-weight:600; fill:{C["muted"]}; }}
+.sn-born  {{ font-family:{ct.MONO}; font-size:9.5px; font-weight:700; fill:{C["mint"]}; }}
+.sn-note  {{ font-family:{ct.SANS}; font-size:11.5px; font-weight:500; fill:{C["muted"]}; }}
+.sn-leg   {{ font-family:{ct.MONO}; font-size:10px; font-weight:600; fill:{C["muted"]}; }}
+.sn-clbl  {{ font-family:{ct.MONO}; font-size:11px; font-weight:600; fill:{C["muted"]}; }}
+.sn-cnum  {{ font-family:{ct.MONO}; font-size:13px; font-weight:700; fill:{C["peach"]}; font-variant-numeric:tabular-nums; }}
+{hm_rules}
+{chr(10).join(anim_css)}
+@media (prefers-reduced-motion: reduce) {{
+  * {{ animation:none !important; }}
+  .sn-cnum {{ opacity:0; }}
+  .sn-cfinal {{ opacity:1 !important; }}
+}}
+"""
 
-    # birth label — extends toward whichever side has room
+    aria = T["aria"].format(total=total_commits, snap=anchor.isoformat())
+    pill_txt = T["pill_live"].format(total=total_commits) if n else T["pill_fast"]
+    pill_w = 166 if not zh else 156
+    pill_x = CARD_X + CARD_W - 22 - pill_w
+
+    s = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
+        f'role="img" aria-label="{ct.esc(aria)}">',
+        f"<style>{css}</style>",
+        f'<rect x="{CARD_X}" y="{CARD_Y}" width="{CARD_W}" height="{CARD_H}" rx="{R}" '
+        f'fill="{C["paper"]}" stroke="{C["border"]}" stroke-width="2"/>',
+        # Header divider
+        f'<line x1="{CARD_X + 20}" y1="{CARD_Y + HDR_H}" x2="{CARD_X + CARD_W - 20}" y2="{CARD_Y + HDR_H}" '
+        f'stroke="{C["border"]}" stroke-width="1"/>',
+        # Header text & live pill
+        f'<text class="sn-title" x="{GX}" y="{CARD_Y + 29}">{ct.esc(T["title"])}</text>',
+        f'<text class="sn-sub" x="{GX + (248 if not zh else 132)}" y="{CARD_Y + 29}">{ct.esc(T["subtitle"])}</text>',
+        f'<rect x="{pill_x}" y="{CARD_Y + 12}" width="{pill_w}" height="24" rx="12" '
+        f'fill="{C["paper_2"]}" stroke="{C["border"]}" stroke-width="1"/>',
+        f'<circle cx="{pill_x + 15}" cy="{CARD_Y + 24}" r="3.5" fill="{C["peach"]}"/>',
+        f'<text class="sn-pill" x="{pill_x + 26}" y="{CARD_Y + 28}">{ct.esc(pill_txt)}</text>',
+    ]
+
+    # Month labels
+    last_m, last_lab_col = None, -9
+    mon_fn = (lambda m: f"{m}月") if zh else (lambda m: date(2024, m, 1).strftime("%b"))
+    for i in range(COLS):
+        dd = start + timedelta(days=i * 7)
+        if dd > anchor:
+            break
+        if dd.month != last_m and i - last_lab_col >= 3:
+            s.append(f'<text class="sn-mon" x="{GX + i * PITCH}" y="{GY - 9}">{ct.esc(mon_fn(dd.month))}</text>')
+            last_m, last_lab_col = dd.month, i
+        elif dd.month != last_m:
+            last_m = dd.month
+
+    # Dashed birth line
     if born_col is not None:
-        bx = gx + born_col * PITCH - 2
-        right_room = (CARD_X + CARD_W - 20) - bx > 130
-        lx, anchor = (bx + 6, "start") if right_room else (bx - 6, "end")
-        s.append(f'<text x="{lx}" y="{gy + grid_h + 14}" font-size="8.5" '
-                 f'fill="{C["user"]}" text-anchor="{anchor}" opacity="0.8">{esc(T["born"])}</text>')
+        bx = GX + born_col * PITCH - 2
+        s.append(
+            f'<line x1="{bx}" y1="{GY - 3}" x2="{bx}" y2="{GY + GRID_H + 3}" '
+            f'stroke="{C["mint"]}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>'
+        )
 
-    # legend (bottom-right, GitHub style) + status (bottom-left)
-    row2 = gy + grid_h + 32
-    sw, ly = 8, row2 - 7
-    more_x = gx + grid_w - 4
-    sw_x_end = more_x - 34  # swatches end clear of the "More" label
-    sw_x0 = sw_x_end - (5 * sw + 4 * 2)
-    s.append(f'<text x="{sw_x0 - 8}" y="{row2}" font-size="10" fill="{C["faint"]}" '
-             f'text-anchor="end">{esc(T["less"])}</text>')
+    # Circular punch-dots
+    for (i, row), lev in sorted(cells.items()):
+        cls = f"m{i}_{row}" if n and (i, row) in intervals else f"h{lev}"
+        cx = GX + i * PITCH + RAD
+        cy = GY + row * PITCH + RAD
+        s.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{RAD:.1f}" class="{cls}"/>')
+
+    # Birth label placed cleanly below grid (clear of edges & legend)
+    if born_col is not None:
+        bx = GX + born_col * PITCH - 2
+        right_room = (CARD_X + CARD_W - 22) - bx > 140
+        lx, anchor_attr = (bx + 6, "start") if right_room else (bx - 6, "end")
+        s.append(
+            f'<text class="sn-born" x="{lx}" y="{GY + GRID_H + 17}" text-anchor="{anchor_attr}">'
+            f'{ct.esc(T["born"].format(born=born))}</text>'
+        )
+
+    # Footer row 1: note (left) + mint dot legend (right)
+    foot_y1 = GY + GRID_H + 38
+    s.append(f'<text class="sn-note" x="{GX}" y="{foot_y1}">{ct.esc(T["live_note"] if n else T["fast_note"])}</text>')
+
+    right_edge = GX + GRID_W
+    more_lbl = T["more"]
+    less_lbl = T["less"]
+    sw_r, sw_step = 4.2, 12
+    more_w = 34 if not zh else 18
+    sw_end = right_edge - more_w
+    sw_x0 = sw_end - 4 * sw_step
+    s.append(f'<text class="sn-leg" x="{sw_x0 - 12}" y="{foot_y1}" text-anchor="end">{ct.esc(less_lbl)}</text>')
     for k in range(5):
-        s.append(f'<rect x="{sw_x0 + k * (sw + 2)}" y="{ly}" width="{sw}" height="{sw}" '
-                 f'rx="1.5" class="h{k}"/>')
-    s.append(f'<text x="{more_x}" y="{row2}" font-size="10" fill="{C["faint"]}" '
-             f'text-anchor="end">{esc(T["more"])}</text>')
-    s.append(f'<text x="{gx}" y="{row2}" font-size="10.5" fill="{C["muted"]}">'
-             f'{esc(T["live_note"] if n else T["fast_note"])}</text>')
+        s.append(f'<circle cx="{sw_x0 + k * sw_step:.1f}" cy="{foot_y1 - 3.5:.1f}" r="{sw_r:.1f}" class="h{k}"/>')
+    s.append(f'<text class="sn-leg" x="{right_edge}" y="{foot_y1}" text-anchor="end">{ct.esc(more_lbl)}</text>')
 
-    # counter row: relay when eating, static 0 when fasting
-    row3 = row2 + 22
+    # Footer row 2: in-place odometer readout (left) + snapshot date (right)
+    foot_y2 = foot_y1 + 21
+    num_x = GX + (108 if not zh else 82)
+    s.append(f'<text class="sn-clbl" x="{GX}" y="{foot_y2}">{ct.esc(T["eaten_lbl"])}</text>')
     if n:
-        s.append(f'<text x="{gx}" y="{row3}" font-size="9.5" font-weight="500" '
-                 f'fill="{C["muted"]}">{esc(T["eaten_lbl"])}</text>')
-        nc = min(NC, n)  # same segmentation as the relay keyframes
+        nc = min(NC, n)
+        valid_segments = []
         for k in range(nc):
             i0, i1 = round(k * n / nc), round((k + 1) * n / nc)
-            if i1 <= i0:
-                continue
-            s.append(f'<text class="r{k} num" x="{gx + LBL_W + 12 + k * seg_w:.0f}" y="{row3}" '
-                     f'font-size="12" font-weight="600" fill="{C["text2"]}">{pre[i1]}</text>')
+            if i1 > i0:
+                valid_segments.append((k, pre[i1]))
+        last_idx = len(valid_segments) - 1
+        for idx, (k, val) in enumerate(valid_segments):
+            final_cls = " sn-cfinal" if idx == last_idx else ""
+            s.append(f'<text class="sn-cnum r{k}{final_cls}" x="{num_x}" y="{foot_y2}">{val}</text>')
     else:
-        s.append(f'<text x="{gx}" y="{row3}" font-size="9.5" font-weight="500" '
-                 f'fill="{C["muted"]}">{esc(T["eaten_lbl"])}</text>')
-        s.append(f'<text x="{gx + LBL_W + 12}" y="{row3}" font-size="12" font-weight="600" '
-                 f'fill="{C["text2"]}">0</text>')
+        s.append(f'<text class="sn-cnum sn-cfinal" x="{num_x}" y="{foot_y2}">0</text>')
+
+    snap_lbl = f"snapshot {anchor.isoformat()}" if not zh else f"快照 {anchor.isoformat()}"
+    s.append(f'<text class="sn-leg" x="{right_edge}" y="{foot_y2}" text-anchor="end">{ct.esc(snap_lbl)}</text>')
 
     s.append("</svg>")
     return "\n".join(s)
 
 
-ASSETS = resolve_assets()
-
-
 def main():
-    global ASSETS
     ap = argparse.ArgumentParser()
-    ap.add_argument("--calendar", type=Path, default=None,
-                    help="contribs.json (GraphQL envelope or bare calendar)")
+    ap.add_argument("--calendar", type=Path, default=None)
     ap.add_argument("--out-dir", type=Path, default=None)
     ap.add_argument("--freeze", type=float, default=None, metavar="SECONDS")
-    ap.add_argument("--sim", action="store_true",
-                    help="render the SIMULATED calendar from preview/ (never shipped)")
+    ap.add_argument("--sim", action="store_true")
     a = ap.parse_args()
-    out = a.out_dir or ASSETS
-    cal = None
+
+    out = a.out_dir or ct.ASSETS
+    cal, born = None, BORN
     if a.sim:
-        sim = ROOT / "preview" / "codefufuai" / "sim-contribs.json"
-        cal = load_calendar(sim)
+        sim_path = ct.ROOT / "preview" / "codefufuai" / "sim-contribs.json"
+        cal, born = load_calendar(sim_path)
         if not a.out_dir:
-            out = ROOT / "preview" / "codefufuai"
+            out = ct.ROOT / "preview" / "verify"
     elif a.calendar:
-        cal = load_calendar(a.calendar)
+        cal, born = load_calendar(a.calendar)
+
     out.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         for zh in (False, True):
             name = f"snake-zh-{theme}.svg" if zh else f"snake-{theme}.svg"
             p = out / name
-            p.write_text(build(theme, zh, a.freeze, cal))
+            p.write_text(build(theme, zh, a.freeze, cal, born), encoding="utf-8")
             print(f"wrote {p} ({p.stat().st_size} bytes)")
 
 

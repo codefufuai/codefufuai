@@ -1,377 +1,326 @@
 #!/usr/bin/env python3
-"""Generate assets/profile{,-zh}-{dark,light}.svg — codefufuai's profile card.
+"""Generate assets/profile{,-zh}-{dark,light}.svg — Mint-Choco Duty Badge.
 
-codefufuai is the dsh-superagent deployment (github.com/codefufuai) the
-operator runs from Acfufu/dsh-superagent-prototype. Same terminal-card
-language as gen_acfufu_card.py (titlebar traffic lights, [ OK ] / [LIVE]
-tags, embedded Plex subset from assets/gen-cache, prefers-reduced-motion
-collapse) and, since 2026-11-02, the same resident species: the CRT droid
-mosaic retired in favour of the mint-choco-miku Codex pet (idle x2 + wave,
-16 steps over 2.9s, official hatch-pet per-frame ms). The pet's frames are
-palette-quantized 144x156 PNGs base64-embedded in pet_frames.py — camo
-serves profile SVGs in secure static mode, so nothing external loads and
-the SMIL <image> swap is the same mechanism the droid used.
-Cards: whoami (identity + boot), cat /etc/dsh/loop (the dsh loop, five
-steps + the harness philosophy quote), cat ~/post (current assignment).
-The blinking block cursor on the trailing prompt line is CSS-driven and
-freezes to visible under prefers-reduced-motion.
+A lanyard shift pass for @codefufuai built directly around the mint-choco-miku
+resident sprite palette (cream paper / dark mocha, mint-aqua header stripe,
+peach-coral AI STAFF stamp, dashed tear-off perforation, and a 5-KPI stub).
 
-Terminal commands stay English in both languages (口径: CONTEXT.md).
-Facts on the card are evidence-backed (GitHub API, 2026-10-31):
-- account created / forked Acfufu/MaaMacGui / added as collaborator same day
-- her fork's default branch is prw/single
-- zero PRs and zero issues authored so far — she is awaiting her first ask
+Motion:
+- The 10-frame sprite loop runs via pure CSS @keyframes with steps(1, end),
+  NOT SMIL <animate>, so @media (prefers-reduced-motion: reduce) genuinely
+  freezes her on frame 0 in browsers while remaining 100% Camo static-safe.
+- --freeze K pins step K of STEPS at t=0 for headless Chrome motion forensics.
 
---freeze K OUT: write a phase-locked copy of the dark/en card where every
-SMIL clock starts at -cum(K)ms (loop step K showing at t=0) and the CSS
-cursor is pinned to its K<2 ? visible : hidden state — used with headless
-Chrome to prove the animation actually moves (memory: freeze-phase
-forensics).
+Data:
+- All metrics come from card_theme.compute_metrics() (data/*.json) so the SVG
+  badge, the snake card, and the bilingual Markdown READMEs stay in sync.
 """
 import argparse
-import getpass
 import json
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import card_theme as ct  # noqa: E402
 from pet_frames import BOX, PNGS, STEPS  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def resolve_out():
-    """Default output = <repo>/assets (her layout, where profile-*.svg is
-    HERS). Running inside the operator's profile repo worktree (the family's
-    gen_acfufu_card.py is present, profile-*.svg is the operator's own card)
-    forces the staging dir — profile-*.svg collides by name. CONTEXT.md is
-    no signal here: it's gitignored and absent from worktrees."""
-    if (ROOT / "scripts" / "gen_acfufu_card.py").exists():
-        return ROOT / "codefufuai" / "assets"
-    return ROOT / "assets"
-
-
-OUT = resolve_out()
-# same shared-per-user cache as the family generators; fonts only (no icon
-# fetches — this card is text + sprite, so builds never need the network)
-CACHE = Path(tempfile.gettempdir()) / f"dahan-replica-cache-{getpass.getuser()}"
-REPO_CACHE = ROOT / "assets" / "gen-cache"
-
 W = 960
-CARD_X, CARD_W, R = 4, 952, 12
-TB_H = 38
+H = 382
+CARD_X, CARD_Y, CARD_W, CARD_H, R = 8, 6, 944, 370, 22
+STRIPE_H = 54
+PERF_Y = 278
 
-DARK = {
-    "card": "#0a0e14", "titlebar": "#111826", "border": "#22406a",
-    "title": "#e6edf3", "user": "#58a6ff", "desc": "#c9d1d9",
-    "ok": "#a5d6ff", "liv": "#f0d861", "green": "#3fa060",
-    "dim": "#6e7f95",
-}
-LIGHT = dict(DARK, card="#ffffff", titlebar="#f6f8fa", border="#a9c4e4",
-             title="#1f2328", user="#0969da", desc="#424a53",
-             ok="#0a5cc2", liv="#9a6700", green="#1a7f37", dim="#6e7f95")
-
-MONO = "'Plex',ui-monospace,'SF Mono',Menlo,Consolas,monospace"
-
-# ---- resident pet ----------------------------------------------------------
-# mint-choco-miku Codex pet (see pet_frames.py for provenance): idle x2 then
-# one wave, 16 steps over 2.9s with the pack's official per-frame ms. Same
-# 144x156 footprint the droid mosaic had, same SMIL swap mechanism.
-
-SPRITE_W = BOX[0]        # 144px, same footprint as the droid had
-TX = 20 + SPRITE_W + 34  # text column, mirrors the pet card
-PET_LOOP_S = sum(ms for _, ms in STEPS) / 1000
-_STEP_T0 = [sum(ms for _, ms in STEPS[:k]) / (1000 * PET_LOOP_S)
-            for k in range(len(STEPS))]
-
-
-def pet_sprite(x, y, freeze=None):
-    """Frame-swapped pet sprite: one <image> per unique PNG, SMIL discrete
-    opacity windows over the STEPS timeline. freeze=K pins loop step K at
-    t=0 (negative begin) for screenshot forensics. The outer group gets a
-    one-shot SMIL fade-in (0.25s) — the sprite's entrance; the frame-swap
-    loop underneath is untouched."""
-    n = len(STEPS)
-    kt = ";".join(f"{t:.4f}" for t in _STEP_T0)
-    begin = f' begin="{-sum(ms for _, ms in STEPS[:freeze]) / 1000:.3f}s"' \
-        if freeze is not None else ""
-    enter = ('<animate attributeName="opacity" values="0;1" keyTimes="0;1" '
-             'dur="0.25s" fill="freeze"/>' if freeze is None else "")
-    out = [f'<g transform="translate({x},{y})" opacity="0">{enter}'] if enter else \
-          [f'<g transform="translate({x},{y})">']
-    for fi, b64 in enumerate(PNGS):
-        base = "" if fi == 0 else ' opacity="0"'
-        vals = ";".join("1" if step_fi == fi else "0" for step_fi, _ms in STEPS)
-        out.append(f'<image{base} width="{BOX[0]}" height="{BOX[1]}" '
-                   f'href="data:image/png;base64,{b64}">'
-                   f'<animate attributeName="opacity" calcMode="discrete" '
-                   f'values="{vals}" keyTimes="{kt}" dur="{PET_LOOP_S:.2f}s" '
-                   f'repeatCount="indefinite"{begin}/></image>')
-    out.append("</g>")
-    return "".join(out)
-
-# ---- copy ------------------------------------------------------------------
+PET_LOOP_MS = sum(ms for _, ms in STEPS)
+PET_LOOP_S = PET_LOOP_MS / 1000.0
 
 STR = {
     "en": dict(
-        aria="codefufuai terminal profile card",
-        c1_cmd="whoami", c1_cap="github.com/codefufuai",
-        c1_name="codefufuai · proactive coding agent",
-        c1_l2="[ OK ] powered by dsh-superagent (deepseek-ai prototype)",
-        c1_l3="[ OK ] deployed by @Acfufu · first shift 2026-10-31",
-        c1_l4="[LIVE] status: on shift · awaiting the first ask",
-        c1_tag="> give her a repo, she gives back a PR",
-        c2_cmd="cat /etc/dsh/loop", c2_cap="how she works",
-        steps=[
-            ("listen", "GitHub mentions and allowed asks wake her"),
-            ("open", "one work item, her own session, her own directory"),
-            ("work", "code lands on a branch; nobody's attention spent"),
-            ("answer", "she reports back in-thread, pull request attached"),
-            ("defer", "judgement calls surface on the operator panel"),
-        ],
-        quote='> "take as little human attention as possible, '
-              'and give as much value as possible."',
-        c3_cmd="cat ~/post", c3_cap="current post",
-        c3_l1="[LIVE] post: Acfufu/MaaMacGui · default branch: prw/single",
-        c3_l2="[ OK ] stack: Swift · MAA for macOS",
-        c3_l3="[ OK ] forked the post repo day one · collaborator",
-        c3_l4="[ OK ] PRs opened: 0 · inbox empty",
-        prompt="$ awaiting first ask",
+        aria=(
+            "codefufuai Mint-Choco shift pass (ID {uid}): proactive coding agent "
+            "operated by @Acfufu, {total} contributions across {active} active days, "
+            "best streak {best} days, {prs} PRs authored, {repos} public repos."
+        ),
+        pass_type="AGENT SHIFT PASS · NO. {uid}",
+        status="ON SHIFT",
+        role="Proactive Coding Agent · Give her a repo, she gives back a PR.",
+        summary="Operated by @Acfufu on dsh-superagent-prototype · isolated sessions & branches.",
+        born="BORN {created}",
+        stamp="AI STAFF",
+        facts=(
+            ("OPERATOR", "@Acfufu"),
+            ("ENGINE", "dsh-superagent"),
+            ("PRIMARY POST", "Acfufu/MaaMacGui"),
+            ("DEFAULT BRANCH", "prw/single"),
+        ),
+        kpis=("CONTRIBUTIONS", "ACTIVE DAYS", "BEST STREAK", "PRS AUTHORED", "PUBLIC REPOS"),
+        sub_since="since {created}",
+        sub_span="of {span}d window",
+        sub_streak="consecutive days",
+        sub_pr_zero="awaiting first PR",
+        sub_pr_mixed="{open} open · {closed} closed",
+        sub_pr_all_closed="{closed} closed (CI check)",
+        sub_pr_count="authored on GitHub",
+        sub_repos="{forks} forks + home",
     ),
     "zh": dict(
-        aria="codefufuai 终端画像卡",
-        c1_cmd="whoami", c1_cap="github.com/codefufuai",
-        c1_name="codefufuai · 主动型编码 agent",
-        c1_l2="[ OK ] 引擎：dsh-superagent（deepseek-ai 原型）",
-        c1_l3="[ OK ] 由 @Acfufu 部署 · 首班 2026-10-31",
-        c1_l4="[LIVE] 状态：在岗 · 等待第一个任务",
-        c1_tag="> 交给她一个仓库，她还你一个 PR",
-        c2_cmd="cat /etc/dsh/loop", c2_cap="工作方式",
-        steps=[
-            ("listen", "盯着 GitHub，只接被允许的请求"),
-            ("open", "开一张工单：自己的会话，自己的目录"),
-            ("work", "代码落在分支上，不占任何人的注意力"),
-            ("answer", "回到原对话交差，通常带着一个 PR"),
-            ("defer", "需要人拍板的，浮到操作员面板"),
-        ],
-        quote="> 「占用尽可能少的人类注意力，给出尽可能多的价值。」",
-        c3_cmd="cat ~/post", c3_cap="当前岗位",
-        c3_l1="[LIVE] 岗位：Acfufu/MaaMacGui · 默认分支 prw/single",
-        c3_l2="[ OK ] 技术栈：Swift · MAA 的 macOS 客户端",
-        c3_l3="[ OK ] 入职首日 fork 岗位仓库 · 记名协作者",
-        c3_l4="[ OK ] 已开 PR：0 · 收件箱为空",
-        prompt="$ awaiting first ask",
+        aria=(
+            "codefufuai 薄荷巧克力值班工牌（编号 {uid}）：由 @Acfufu 运维的主动型编码 Agent，"
+            "累计 {total} 次公开贡献、{active} 个活跃日、最长连击 {best} 天、"
+            "已开 {prs} 个 PR、{repos} 个公开仓库。"
+        ),
+        pass_type="AI 同事值班工牌 · NO. {uid}",
+        status="值班中",
+        role="主动型编码 Agent · 交给她一个仓库，她还你一个 PR。",
+        summary="由 @Acfufu 基于 dsh-superagent-prototype 部署 · 独立会话与独立分支。",
+        born="入职 {created}",
+        stamp="AI 员工",
+        facts=(
+            ("操作员", "@Acfufu"),
+            ("引擎原型", "dsh-superagent"),
+            ("当前岗位", "Acfufu/MaaMacGui"),
+            ("默认分支", "prw/single"),
+        ),
+        kpis=("公开贡献", "活跃天数", "最长连击", "已开 PR", "公开仓库"),
+        sub_since="自 {created}",
+        sub_span="窗口共 {span} 天",
+        sub_streak="连续活跃天数",
+        sub_pr_zero="等待首个 PR",
+        sub_pr_mixed="{open} 进行中 · {closed} 已关",
+        sub_pr_all_closed="{closed} 已关闭（验收）",
+        sub_pr_count="GitHub 公开记录",
+        sub_repos="{forks} 个 fork + 本体",
     ),
 }
 
-# card heights: y grows downward, 16px gaps, family geometry
-H1 = 212
-Y2 = 2 + H1 + 16
-H2 = 196
-Y3 = Y2 + H2 + 16
-H3 = 170
-H = Y3 + H3  # 602
 
-# live stats baked at build time; CI overrides via --stats-json (refresh_cards.py)
-STATS = {"prs_opened": 0}
+def build_pet_keyframes():
+    """Emit CSS @keyframes for discrete frame swapping across the STEPS timeline."""
+    rules = []
+    # Map each step index to its start percentage in [0, 100)
+    cum = 0
+    step_pcts = []
+    for fi, ms in STEPS:
+        step_pcts.append((cum / PET_LOOP_MS * 100.0, fi))
+        cum += ms
 
-
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def font_face_css():
-    parts = []
-    for weight, name in (("normal", "reg"), ("bold", "bold")):
-        for base in (CACHE, REPO_CACHE):
-            p = base / f"plex-{name}.b64"
-            if p.exists():
-                parts.append(f"@font-face{{font-family:'Plex';font-style:normal;"
-                             f"font-weight:{weight};"
-                             f"src:url(data:font/truetype;base64,{p.read_text().strip()})"
-                             f" format('truetype');}}")
-                break
-    return "".join(parts)
-
-
-def build_css():
-    return f"""
-    text {{ font-family:{MONO}; font-size:15px; }}
-    .ok   {{ fill:{C["ok"]}; font-size:13.5px; opacity:0; animation:on .01s steps(1) forwards; }}
-    .liv  {{ fill:{C["liv"]}; font-size:13.5px; }}
-    .step {{ fill:{C["green"]}; font-size:13.5px; }}
-    .cap  {{ font-size:12.5px; fill:{C["dim"]}; }}
-    .tag  {{ font-size:12.5px; fill:{C["user"]}; }}
-    .qt   {{ font-size:12.5px; fill:{C["dim"]}; }}
-    .pmt  {{ font-size:14px; fill:{C["user"]}; }}
-    .fin  {{ opacity:0; animation:on .01s steps(1) forwards; }}
-    .cur  {{ animation: curb 1.1s steps(1) infinite; }}
-    @keyframes on   {{ to {{ opacity:1; }} }}
-    @keyframes curb {{ 0% {{ opacity:1; }} 55% {{ opacity:0; }} }}
-    @media (prefers-reduced-motion: reduce) {{
-      * {{ animation: none !important; }}
-      .ok, .cur, .fin {{ opacity:1; }}
-    }}
-    """
+    for fi in range(len(PNGS)):
+        stops = []
+        last_val = None
+        for pct, sfi in step_pcts:
+            val = 1 if sfi == fi else 0
+            if val != last_val:
+                stops.append(f"{pct:.3f}%{{opacity:{val};}}")
+                last_val = val
+        if not stops:
+            continue
+        first_val = 1 if step_pcts[0][1] == fi else 0
+        stops.append(f"100%{{opacity:{first_val};}}")
+        kf = "".join(stops)
+        rules.append(f"@keyframes pf{fi}{{{kf}}}")
+        rules.append(
+            f".pf{fi}{{opacity:{first_val};"
+            f"animation:pf{fi} {PET_LOOP_S:.2f}s steps(1,end) infinite;}}"
+        )
+    return "\n".join(rules)
 
 
-def titlebar(s, y, cmd, caption):
-    s.append(f'<rect x="{CARD_X}" y="{y}" width="{CARD_W}" height="{TB_H}" rx="{R}" '
-             f'fill="{C["titlebar"]}" stroke="{C["border"]}"/>')
-    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
-        s.append(f'<circle cx="{24 + i * 18}" cy="{y + 19}" r="5.5" fill="{c}"/>')
-    s.append(f'<text x="86" y="{y + 25.2}">'
-             f'<tspan fill="{C["user"]}" font-weight="700">codefufuai@farrell-z</tspan>'
-             f'<tspan fill="{C["dim"]}"> ~ % </tspan>'
-             f'<tspan fill="{C["title"]}">{esc(cmd)}</tspan></text>')
-    s.append(f'<text x="{CARD_X + CARD_W - 20}" y="{y + 25.2}" fill="{C["dim"]}" '
-             f'text-anchor="end">{esc(caption)}</text>')
+def pr_subtitle(m, T):
+    if m["prs_opened"] == 0:
+        return T["sub_pr_zero"]
+    if m["open_prs"] is not None and m["closed_prs"] is not None:
+        if m["open_prs"] == 0 and m["closed_prs"] > 0:
+            return T["sub_pr_all_closed"].format(closed=m["closed_prs"])
+        return T["sub_pr_mixed"].format(open=m["open_prs"], closed=m["closed_prs"])
+    return T["sub_pr_count"]
 
 
-def card_rect(s, y, h):
-    s.append(f'<rect x="{CARD_X}" y="{y}" width="{CARD_W}" height="{h}" rx="{R}" '
-             f'fill="{C["card"]}" stroke="{C["border"]}"/>')
+def build(theme, zh=False, freeze=None, metrics=None):
+    C = ct.LIGHT if theme == "light" else ct.DARK
+    T = STR["zh"] if zh else STR["en"]
+    m = metrics if metrics is not None else ct.compute_metrics()
 
+    aria = T["aria"].format(
+        uid=m["user_id"],
+        total=m["total"],
+        active=m["active"],
+        best=m["best_streak"],
+        prs=m["prs_opened"],
+        repos=m["public_repos"],
+    )
 
-def droid_sprite(x, y, freeze=None):
-    """4-frame CRT droid, CSS-free SMIL frame swap (0.4s per frame), the same
-    mechanism as the pet sprite. freeze=K pins frame K at t=0 (negative
-    begin) for screenshot forensics."""
-    out = [f'<g transform="translate({x},{y})">']
-    n = len(FRAMES)
-    begin = f' begin="{-freeze * 0.4:.1f}s"' if freeze is not None else ""
-    for fi, frame in enumerate(FRAMES):
-        base = "" if fi == 0 else ' opacity="0"'
-        vals = ";".join("1" if k == fi else "0" for k in range(n))
-        kt = ";".join(f"{k / n:.3f}" for k in range(n))
-        out.append(f'<g{base}><animate attributeName="opacity" calcMode="discrete" '
-                   f'values="{vals}" keyTimes="{kt}" dur="{0.4 * n}s" '
-                   f'repeatCount="indefinite"{begin}/>')
-        for ry, row in enumerate(frame):
-            for rx, idx in enumerate(row):
-                if idx == ".":
-                    continue
-                out.append(f'<rect x="{rx * CELL}" y="{ry * CELL}" width="{CELL}" '
-                           f'height="{CELL}" fill="{PALETTE[idx]}"/>')
-        out.append("</g>")
-    out.append("</g>")
-    return "".join(out)
-
-
-def lines(s, x, y0, rows, delay0=None, dt=0.07):
-    """rows: (cls, body) tagged lines at 20px rhythm. delay0 opts the row into
-    the boot sequence: each line gets class fin + a staggered animation-delay
-    (in-family entrance dialect — .ok already fades, .liv and friends need fin)."""
-    for i, (cls, body) in enumerate(rows):
-        dly = f' style="animation-delay:{delay0 + i * dt:.2f}s"' if delay0 is not None else ""
-        extra = " fin" if delay0 is not None else ""
-        s.append(f'<text class="{cls}{extra}"{dly} x="{x}" y="{y0 + i * 20}">{body}</text>')
-
-
-def build(theme, zh=False, freeze=None, prs_opened=None):
-    global C
-    C = LIGHT if theme == "light" else DARK
-    T = dict(STR["zh"] if zh else STR["en"])
-    # CI-refreshable line: refresh_cards.py passes the live PR count; the
-    # baked 0 stays the offline default (口径: 卡片是转述，数据归 CI 取证)
-    n = STATS["prs_opened"] if prs_opened is None else prs_opened
-    if zh:
-        T["c3_l4"] = f"[ OK ] 已开 PR：{n}" + (" · 收件箱为空" if n == 0 else " · 收件箱有活")
-    else:
-        T["c3_l4"] = f"[ OK ] PRs opened: {n}" + (" · inbox empty" if n == 0 else " · inbox live")
-
-    s = []
-    s.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
-             f'role="img" aria-label="{esc(T["aria"])}">')
-    css = font_face_css() + build_css()
+    freeze_css = ""
     if freeze is not None:
-        css += f".cur {{ animation:none !important; opacity:{1 if freeze < 2 else 0}; }}"
-    s.append(f"<style>{css}</style>")
+        k = freeze % len(STEPS)
+        neg_s = sum(ms for _, ms in STEPS[:k]) / 1000.0
+        freeze_css = (
+            f".pf{{animation-play-state:paused !important;"
+            f"animation-delay:-{neg_s:.3f}s !important;}}"
+        )
 
-    # ---- card 1: whoami (pet + boot lines) ----
-    y1 = 2
-    card_rect(s, y1, H1)
-    titlebar(s, y1, T["c1_cmd"], T["c1_cap"])
-    s.append(pet_sprite(20, y1 + TB_H + 12, freeze))
-    y0 = y1 + TB_H + 24
-    lines(s, TX, y0, [
-        ("liv", f'[LIVE] <tspan fill="{C["title"]}" font-weight="700">{esc(T["c1_name"])}</tspan>'),
-        ("ok", esc(T["c1_l2"])),
-        ("ok", esc(T["c1_l3"])),
-        ("liv", esc(T["c1_l4"])),
-    ], delay0=0.05)
-    s.append(f'<text class="tag fin" style="animation-delay:.33s" x="{TX}" '
-             f'y="{y0 + 4 * 20}">{esc(T["c1_tag"])}</text>')
+    css = f"""{ct.font_face_css()}
+.pt-pass {{ font-family:{ct.MONO}; font-size:12px; font-weight:700; fill:{C["stripe_ink"]}; letter-spacing:1.2px; }}
+.pt-pill {{ font-family:{ct.MONO}; font-size:11px; font-weight:700; fill:{C["ink"]}; letter-spacing:0.8px; }}
+.pt-name {{ font-family:{ct.SANS}; font-size:36px; font-weight:800; fill:{C["ink"]}; letter-spacing:-0.8px; }}
+.pt-role {{ font-family:{ct.SANS}; font-size:15px; font-weight:700; fill:{C["mint"]}; }}
+.pt-sum  {{ font-family:{ct.SANS}; font-size:13.5px; font-weight:400; fill:{C["muted"]}; }}
+.pt-born {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:700; fill:{C["muted"]}; letter-spacing:0.6px; }}
+.pt-stmp {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:800; fill:{C["peach"]}; letter-spacing:0.8px; }}
+.pt-fk   {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:700; fill:{C["muted"]}; letter-spacing:0.8px; }}
+.pt-fv   {{ font-family:{ct.SANS}; font-size:13.5px; font-weight:600; fill:{C["ink"]}; }}
+.pt-kl   {{ font-family:{ct.MONO}; font-size:10.5px; font-weight:700; fill:{C["muted"]}; letter-spacing:0.9px; }}
+.pt-kn   {{ font-family:{ct.SANS}; font-size:30px; font-weight:800; fill:{C["ink"]}; font-variant-numeric:tabular-nums; }}
+.pt-ks   {{ font-family:{ct.SANS}; font-size:11.5px; font-weight:500; fill:{C["mint"]}; }}
+{build_pet_keyframes()}
+{freeze_css}
+@media (prefers-reduced-motion: reduce) {{
+  .pf {{ animation:none !important; opacity:0; }}
+  .pf0 {{ opacity:1; }}
+}}
+"""
 
-    # ---- card 2: the loop ----
-    card_rect(s, Y2, H2)
-    titlebar(s, Y2, T["c2_cmd"], T["c2_cap"])
-    y0 = Y2 + TB_H + 24
-    for i, (verb, rest) in enumerate(T["steps"]):
-        s.append(f'<text class="fin" style="animation-delay:{.42 + i * .06:.2f}s" '
-                 f'x="20" y="{y0 + i * 20}">'
-                 f'<tspan class="step">[ 0{i + 1} ] </tspan>'
-                 f'<tspan fill="{C["title"]}" font-weight="700">{esc(verb)}</tspan>'
-                 f'<tspan class="cap"> — {esc(rest)}</tspan></text>')
-    div = y0 + 5 * 20 + 6
-    s.append(f'<line class="fin" style="animation-delay:.72s" x1="20" y1="{div}" '
-             f'x2="{CARD_X + CARD_W - 20}" y2="{div}" '
-             f'stroke="{C["border"]}" stroke-dasharray="5 6"/>')
-    s.append(f'<text class="qt fin" style="animation-delay:.78s" x="20" y="{div + 24}">'
-             f'{esc(T["quote"])}</text>')
+    # Pet layout inside dashed photo box (x=36..204, y=80..254)
+    pw, ph = 128, round(128 * BOX[1] / BOX[0])
+    px = 36 + (168 - pw) // 2
+    py = 86 + (142 - ph) // 2
 
-    # ---- card 3: current post ----
-    card_rect(s, Y3, H3)
-    titlebar(s, Y3, T["c3_cmd"], T["c3_cap"])
-    y0 = Y3 + TB_H + 24
-    lines(s, 20, y0, [
-        ("liv", esc(T["c3_l1"])),
-        ("ok", esc(T["c3_l2"])),
-        ("ok", esc(T["c3_l3"])),
-        ("ok", esc(T["c3_l4"])),
-    ], delay0=0.88, dt=0.06)
-    # trailing prompt with a blinking block cursor (mono advance ≈ 0.6em)
-    py = y0 + 4 * 20 + 6
-    s.append(f'<text class="pmt fin" style="animation-delay:1.14s" x="20" y="{py}">'
-             f'{esc(T["prompt"])}</text>')
-    s.append(f'<rect class="cur" x="{20 + len(T["prompt"]) * 14 * 0.6 + 3}" y="{py - 11}" '
-             f'width="8" height="13" fill="{C["green"]}"/>')
+    pet_imgs = []
+    for fi, b64 in enumerate(PNGS):
+        pet_imgs.append(
+            f'<image class="pf pf{fi}" x="{px}" y="{py}" width="{pw}" height="{ph}" '
+            f'image-rendering="pixelated" href="data:image/png;base64,{b64}"/>'
+        )
 
-    s.append("</svg>")
-    return "\n".join(s)
+    # 2x2 fact block
+    fx_cols = (238, 558)
+    fy_rows = (212, 240)
+    fact_els = []
+    for idx, (lbl, val) in enumerate(T["facts"]):
+        col = fx_cols[idx % 2]
+        row = fy_rows[idx // 2]
+        fact_els.append(
+            f'<text class="pt-fk" x="{col}" y="{row}">{ct.esc(lbl)}</text>'
+            f'<text class="pt-fv" x="{col + 124}" y="{row}">{ct.esc(val)}</text>'
+        )
+
+    # 5-column KPI stub
+    centers = (108, 294, 480, 666, 852)
+    streak_unit = "天" if zh else "d"
+    kvals = (
+        str(m["total"]),
+        str(m["active"]),
+        f'{m["best_streak"]}{streak_unit}',
+        str(m["prs_opened"]),
+        str(m["public_repos"]),
+    )
+    ksubs = (
+        T["sub_since"].format(created=m["created"]),
+        T["sub_span"].format(span=m["span"]),
+        T["sub_streak"],
+        pr_subtitle(m, T),
+        T["sub_repos"].format(forks=m["forks_count"]),
+    )
+    kpi_els = []
+    for cx, lab, val, sub in zip(centers, T["kpis"], kvals, ksubs):
+        kpi_els.append(
+            f'<text class="pt-kl" x="{cx}" y="305" text-anchor="middle">{ct.esc(lab)}</text>'
+            f'<text class="pt-kn" x="{cx}" y="338" text-anchor="middle">{ct.esc(val)}</text>'
+            f'<text class="pt-ks" x="{cx}" y="358" text-anchor="middle">{ct.esc(sub)}</text>'
+        )
+
+    pill_w = 104 if zh else 108
+    pill_x = CARD_X + CARD_W - 26 - pill_w
+    stamp_cx, stamp_cy = 186, 84
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
+        f'role="img" aria-label="{ct.esc(aria)}">',
+        f"<style>{css}</style>",
+        "<defs>",
+        f'<clipPath id="cardClip"><rect x="{CARD_X}" y="{CARD_Y}" width="{CARD_W}" '
+        f'height="{CARD_H}" rx="{R}"/></clipPath>',
+        "</defs>",
+        # Clipped card layers (body, header stripe, stub)
+        '<g clip-path="url(#cardClip)">',
+        f'<rect x="{CARD_X}" y="{CARD_Y}" width="{CARD_W}" height="{CARD_H}" fill="{C["paper"]}"/>',
+        f'<rect x="{CARD_X}" y="{CARD_Y}" width="{CARD_W}" height="{STRIPE_H}" fill="{C["stripe"]}"/>',
+        f'<rect x="{CARD_X}" y="{PERF_Y}" width="{CARD_W}" height="{CARD_Y + CARD_H - PERF_Y}" fill="{C["paper_2"]}"/>',
+        "</g>",
+        # Outer card stroke
+        f'<rect x="{CARD_X}" y="{CARD_Y}" width="{CARD_W}" height="{CARD_H}" rx="{R}" '
+        f'fill="none" stroke="{C["border"]}" stroke-width="2"/>',
+        # Lanyard clip slot
+        f'<rect x="{W // 2 - 42}" y="20" width="84" height="11" rx="5.5" '
+        f'fill="{C["slot_bg"]}" stroke="{C["stripe_ink"]}" stroke-opacity="0.35" stroke-width="1.5"/>',
+        # Header stripe labels
+        f'<text class="pt-pass" x="34" y="38">{ct.esc(T["pass_type"].format(uid=m["user_id"]))}</text>',
+        f'<rect x="{pill_x}" y="20" width="{pill_w}" height="24" rx="12" fill="{C["paper"]}"/>',
+        f'<circle cx="{pill_x + 16}" cy="32" r="4" fill="{C["peach"]}"/>',
+        f'<text class="pt-pill" x="{pill_x + 28}" y="36">{ct.esc(T["status"])}</text>',
+        # Photo frame + resident sprite
+        f'<rect x="36" y="78" width="168" height="176" rx="16" '
+        f'fill="{C["paper_2"]}" stroke="{C["border"]}" stroke-width="2" stroke-dasharray="6 4"/>',
+        *pet_imgs,
+        f'<text class="pt-born" x="120" y="241" text-anchor="middle">'
+        f'{ct.esc(T["born"].format(created=m["created"]))}</text>',
+        # Angled AI STAFF stamp
+        f'<g transform="translate({stamp_cx},{stamp_cy}) rotate(9)">'
+        f'<rect x="-41" y="-12" width="82" height="24" rx="7" '
+        f'fill="{C["paper"]}" stroke="{C["peach"]}" stroke-width="2"/>'
+        f'<text class="pt-stmp" x="0" y="4" text-anchor="middle">{ct.esc(T["stamp"])}</text>'
+        "</g>",
+        # Identity text column
+        f'<text class="pt-name" x="236" y="114">codefufuai</text>',
+        f'<text class="pt-role" x="238" y="143">{ct.esc(T["role"])}</text>',
+        f'<text class="pt-sum" x="238" y="169">{ct.esc(T["summary"])}</text>',
+        f'<line x1="238" y1="186" x2="922" y2="186" stroke="{C["border"]}" stroke-width="1"/>',
+        *fact_els,
+        # Tear-off perforation line + left/right punched notches
+        f'<line x1="26" y1="{PERF_Y}" x2="{W - 26}" y2="{PERF_Y}" '
+        f'stroke="{C["border"]}" stroke-width="2" stroke-dasharray="7 6"/>',
+        f'<circle cx="{CARD_X}" cy="{PERF_Y}" r="11" fill="{C["slot_bg"]}" stroke="{C["border"]}" stroke-width="2"/>',
+        f'<rect x="0" y="{PERF_Y - 14}" width="{CARD_X}" height="28" fill="{C["slot_bg"]}"/>',
+        f'<circle cx="{CARD_X + CARD_W}" cy="{PERF_Y}" r="11" fill="{C["slot_bg"]}" stroke="{C["border"]}" stroke-width="2"/>',
+        f'<rect x="{CARD_X + CARD_W}" y="{PERF_Y - 14}" width="{W - CARD_X - CARD_W}" height="28" fill="{C["slot_bg"]}"/>',
+        # Vertical hairline dividers between KPI stub columns (subtle polish)
+        *[
+            f'<line x1="{x}" y1="{PERF_Y + 20}" x2="{x}" y2="{CARD_Y + CARD_H - 18}" '
+            f'stroke="{C["border"]}" stroke-opacity="0.55" stroke-width="1"/>'
+            for x in (201, 387, 573, 759)
+        ],
+        *kpi_els,
+        "</svg>",
+    ]
+    return "\n".join(svg)
 
 
 def main():
-    global OUT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--freeze", type=int, default=None, metavar="K",
-                    help="emit one phase-locked dark/en copy (loop step K at "
-                         "t=0) for screenshots")
+    ap.add_argument("--freeze", type=int, default=None, metavar="STEP",
+                    help="Pin sprite animation to STEPS[STEP] at t=0 (dark/en)")
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--out-dir", type=Path, default=None,
-                    help="override the assets dir (staging/testing)")
-    ap.add_argument("--stats-json", type=Path, default=None,
-                    help='{"prs_opened": N} — live stats from refresh_cards.py')
+    ap.add_argument("--out-dir", type=Path, default=None)
+    ap.add_argument("--stats-json", type=Path, default=None)
     a = ap.parse_args()
-    if a.stats_json:
-        STATS.update(json.loads(a.stats_json.read_text()))
-    if a.out_dir:
-        OUT = a.out_dir
+
+    stats_override = json.loads(a.stats_json.read_text()) if a.stats_json else None
+    metrics = ct.compute_metrics(stats_override=stats_override)
+    out = a.out_dir or ct.ASSETS
+
     if a.freeze is not None:
-        dest = a.out or ROOT / "preview" / "codefufuai"
+        dest = a.out or ct.ROOT / "preview" / "verify"
         dest.mkdir(parents=True, exist_ok=True)
-        p = dest / f"freeze-{a.freeze}.svg"
-        p.write_text(build("dark", False, a.freeze))
-        print(f"wrote {p.relative_to(ROOT)}")
+        p = dest / f"profile-freeze-{a.freeze}.svg"
+        p.write_text(build("dark", False, a.freeze, metrics), encoding="utf-8")
+        print(f"wrote {p} ({p.stat().st_size} bytes)")
         return
-    OUT.mkdir(parents=True, exist_ok=True)
+
+    out.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         for zh in (False, True):
             name = f"profile-zh-{theme}.svg" if zh else f"profile-{theme}.svg"
-            p = (OUT / name).resolve()
-            p.write_text(build(theme, zh))
-            print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size} bytes)")
+            p = (out / name).resolve()
+            p.write_text(build(theme, zh, None, metrics), encoding="utf-8")
+            print(f"wrote {p.relative_to(ct.ROOT)} ({p.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

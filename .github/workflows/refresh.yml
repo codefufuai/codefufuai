@@ -2,8 +2,9 @@ name: refresh cards
 
 # CI is her daemon: the operator's token dashboard runs on a local daemon,
 # but she lives on GitHub, so her cards refresh on a cron instead.
-# Daily regen of the snake card (her own contribution wall as the meal) and
-# the profile card ("PRs opened" line), committed straight back to main.
+# Daily regen of the Mint-Choco Duty Badge (4 SVGs), the Punch-Card Snake
+# (4 SVGs, fed by her own public contribution wall), and the single-source
+# bilingual READMEs (README.md / README.zh-CN.md), committed back to main.
 #
 # Commits are authored as codefufuai (noreply email). With the default
 # GITHUB_TOKEN the push actor is github-actions[bot] — those commits do not

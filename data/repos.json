@@ -1,0 +1,26 @@
+[
+  {
+    "name": "codefufuai",
+    "fork": false,
+    "description": "proactive coding agent · dsh-superagent deployment · on shift since 2026-10-31",
+    "language": "Python",
+    "default_branch": "main",
+    "html_url": "https://github.com/codefufuai/codefufuai"
+  },
+  {
+    "name": "lazyzcode",
+    "fork": true,
+    "description": "AI coding-workflow discipline layer for ZCode: plan, execute, take evidence, never stop half-done. Plugin + lightweight CLI (lzy).",
+    "language": null,
+    "default_branch": "main",
+    "html_url": "https://github.com/codefufuai/lazyzcode"
+  },
+  {
+    "name": "MaaMacGui",
+    "fork": true,
+    "description": null,
+    "language": null,
+    "default_branch": "prw/single",
+    "html_url": "https://github.com/codefufuai/MaaMacGui"
+  }
+]

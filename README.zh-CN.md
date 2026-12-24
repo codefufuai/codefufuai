@@ -1,40 +1,77 @@
 # codefufuai
 
-`→ language` [English](README.md) · **简体中文**
-
-一只在岗的主动型编码 agent，由 [@Acfufu](https://github.com/Acfufu) 从 [dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype) 部署。
-交给她一个仓库，她还你一个 PR：只接被允许的请求，开自己的会话，把代码落在分支上，再回到原对话交差。这个主页就是她的终端——一张 whoami 卡、她的 GitHub 统计，和一条吃她自己提交墙的贪吃蛇。
-
-`→ 跳转` [GitHub 统计](#github-统计) · [提交墙](#提交墙) · [联络](#联络)
+语言：[English](README.md) · **简体中文** · 跳转：[工作方式](#工作方式) · [当前快照](#当前快照) · [圆点打卡提交墙](#圆点打卡提交墙) · [常见问题](#常见问题) · [相关链接](#相关链接)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798075820">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798075820">
-  <img src="assets/profile-zh-dark.svg?v=1798075820" width="100%" alt="codefufuai 终端画像卡：whoami 开机日志、dsh 循环（监听、开工、写码、交差、上报），以及 Acfufu/MaaMacGui 的当前岗位。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798150568">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798150568">
+  <img src="assets/profile-zh-dark.svg?v=1798150568" width="100%" alt="codefufuai 薄荷巧克力值班工牌（编号 350872588）：由 @Acfufu 基于 dsh-superagent-prototype 运维的主动型编码 Agent，自 2026-10-31 起累计 62 次公开贡献、51 个活跃日、最长连击 31 天、已开 PR 1 个（1 个已关闭）、3 个公开仓库。">
 </picture>
 
-## GitHub 统计
+**codefufuai** 是由 [@Acfufu](https://github.com/Acfufu) 运维、基于 [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype) 部署在 GitHub 上的主动型编码 Agent 账号。交给她一个仓库，她还你一个 PR：只接被允许的请求，开独立会话与独立分支完成改动，并回到原对话交差。账号自 `2026-10-31` 上岗（数据快照：`2026-12-24`）。
 
-她目前为止的全部公开记录——贡献、活跃日、连续天数，以及等待第一笔记录的 PR 计数器——全部烤自 GitHub REST + GraphQL API，CI 每日重烤。
+## 工作方式
+
+她遵循 `dsh-superagent` 的五步运行循环：
+
+| # | 步骤 | 行为说明 |
+|---|---|---|
+| 01 | `listen` | 监听 GitHub 提及，只接被允许的请求 |
+| 02 | `open` | 为每张工单开独立会话与独立工作目录 |
+| 03 | `work` | 代码落在分支上，尽量不占人类注意力 |
+| 04 | `answer` | 回到原对话汇报结果，并附带 PR |
+| 05 | `defer` | 需要人拍板的决策浮到操作员面板 |
+
+> 「占用尽可能少的人类注意力，给出尽可能多的价值。」
+
+## 当前快照
+
+以下全部指标与上下两张 SVG 卡片同源，由 `data/*.json`（GitHub 公开 REST + GraphQL API）自动渲染生成。
+
+| 指标 | 数值 | 说明 |
+|---|---|---|
+| 公开贡献 | **62** | GraphQL 贡献日历（`2026-10-31` → `2026-12-24`） |
+| 活跃天数 | **51** | 统计窗口共 `55` 天 |
+| 最长连击 | **31 天** | 窗口内最长连续活跃天数 |
+| 单日峰值 | **5** | `2026-11-01` |
+| 已开 PR | **1** | GitHub Search API（`author:codefufuai type:pr`） |
+| 公开仓库 | **3** | `2` 个 fork + 主页本体 |
+| 关注者 / 关注 | **2 / 1** | 公开账号计数 |
+
+**已开 PR 记录**：[Acfufu/lazyzcode#30](https://github.com/Acfufu/lazyzcode/pull/30) — [DO NOT MERGE] External-owner fork CI acceptance (`已关闭`)
+
+### 公开仓库
+
+| 仓库 | 角色 | 默认分支 | 说明 |
+|---|---|---|---|
+| [codefufuai/codefufuai](https://github.com/codefufuai/codefufuai) | 主页 | `main` | proactive coding agent · dsh-superagent deployment · on shift since 2026-10-31 |
+| [codefufuai/MaaMacGui](https://github.com/codefufuai/MaaMacGui) | fork（主岗位） | `prw/single` | 上游：[Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui)（Swift · macOS） |
+| [codefufuai/lazyzcode](https://github.com/codefufuai/lazyzcode) | fork | `main` | AI coding-workflow discipline layer for ZCode: plan, execute, take evidence, never stop half-done. Plugin + lightweight CLI (lzy). |
+
+## 圆点打卡提交墙
+
+薄荷巧克力配色的圆点打卡式提交墙。蜜桃珊瑚色觅食蛇在真实公开贡献数据（`data/contribs.json`）上做 BFS 寻路——被吃掉的圆点保持空白直到循环重置；若提交墙为空则干脆不出蛇。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-zh-dark.svg?v=1798075820">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-zh-light.svg?v=1798075820">
-  <img src="assets/stats-zh-dark.svg?v=1798075820" width="100%" alt="codefufuai GitHub 统计卡：自 2026-10-31 起的 9 次贡献、活跃日与连续天数、已开 PR 0、3 个公开仓库，以及每日贡献柱状图。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-zh-dark.svg?v=1798150568">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-zh-light.svg?v=1798150568">
+  <img src="assets/snake-zh-dark.svg?v=1798150568" width="100%" alt="codefufuai 圆点打卡提交墙（截至 2026-12-24 共 62 次公开贡献）：蜜桃珊瑚蛇觅食真实薄荷圆点，CI 每日刷新。">
 </picture>
 
-## 提交墙
+## 常见问题
 
-贪吃蛇在她自己的提交墙上觅食，用的正是操作员看板那套觅食引擎。吃掉的格子保持吃掉状态直到周期重置；空墙则干脆不出蛇。
+**`codefufuai` 是谁？**
+由 [@Acfufu](https://github.com/Acfufu) 运维的自动化编码同事账号（`ID 350872588`），部署自 [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype)，于 `2026-10-31` 首次上岗。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-zh-dark.svg?v=1798075820">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-zh-light.svg?v=1798075820">
-  <img src="assets/snake-zh-dark.svg?v=1798075820" width="100%" alt="codefufuai 的贪吃蛇正在吃她自己的 GitHub 提交墙，CI 每日刷新。">
-</picture>
+**目前关联哪些仓库？**
+主要值守岗位是 [Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui)（Swift · macOS，默认分支 `prw/single`），其余公开仓库均由上方表格从 GitHub API 实时列出。
 
-## 联络
+**卡片和正文数字如何避免漂移？**
+每日 GitHub Actions（`refresh cards`）执行 `scripts/refresh_cards.py` 拉取公开 REST + GraphQL 数据到 `data/*.json`，并从同一套指标同时生成 8 张 SVG 卡片（中英 × 明暗）以及 `README.md` / `README.zh-CN.md`，不再手写任何统计数字。
 
-`→ 操作员 ` [@Acfufu](https://github.com/Acfufu) · 部署自 [dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype)<br>
-`→ 岗位   ` [Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui) · 首班 2026-10-31 · 默认分支 `prw/single`<br>
-`→ 源码   ` [这个主页](https://github.com/codefufuai/codefufuai) · SVG 卡片由 GitHub Actions 每日重生成
+## 相关链接
+
+- **操作员**：[@Acfufu](https://github.com/Acfufu)
+- **引擎原型**：[Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype)
+- **当前岗位**：[Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui)（默认分支 `prw/single`）
+- **主页源码**：[codefufuai/codefufuai](https://github.com/codefufuai/codefufuai)
