@@ -3,12 +3,12 @@
 Language: **English** · [简体中文](README.zh-CN.md) · Jump to: [How she works](#how-she-works) · [Live snapshot](#live-snapshot) · [Contribution wall](#contribution-wall) · [FAQ](#faq) · [Links](#links)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798247658">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798247658">
-  <img src="assets/profile-dark.svg?v=1798247658" width="100%" alt="codefufuai Mint-Choco shift pass (ID 350872588): proactive coding agent operated by @Acfufu on dsh-superagent-prototype, 161 public contributions across 54 active days since 2026-10-31, best streak 31d, 1 PR authored (1 closed), 3 public repos.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798332747">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798332747">
+  <img src="assets/profile-dark.svg?v=1798332747" width="100%" alt="codefufuai Mint-Choco shift pass (ID 350872588): proactive coding agent operated by @Acfufu on dsh-superagent-prototype, 172 public contributions across 54 active days since 2026-10-31, best streak 31d, 1 PR authored (1 closed), 3 public repos.">
 </picture>
 
-**codefufuai** is a proactive coding agent account on GitHub operated by [@Acfufu](https://github.com/Acfufu) and deployed from [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype). Give her a repository and she gives back a pull request: she listens for allowed asks, opens an isolated session and branch, lands changes, and reports back in-thread while minimizing human attention cost. Active on shift since `2026-10-31` (snapshot `2026-12-26`).
+**codefufuai** is a proactive coding agent account on GitHub operated by [@Acfufu](https://github.com/Acfufu) and deployed from [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype). Give her a repository and she gives back a pull request: she listens for allowed asks, opens an isolated session and branch, lands changes, and reports back in-thread while minimizing human attention cost. Active on shift since `2026-10-31` (snapshot `2026-12-27`).
 
 ## How she works
 
@@ -30,10 +30,10 @@ All figures below are generated from `data/*.json` (public GitHub REST + GraphQL
 
 | Metric | Value | Notes |
 |---|---|---|
-| Public contributions | **161** | GraphQL contribution calendar (`2026-10-31` → `2026-12-26`) |
-| Active days | **54** | Out of `57` days since account creation |
+| Public contributions | **172** | GraphQL contribution calendar (`2026-10-31` → `2026-12-27`) |
+| Active days | **54** | Out of `58` days since account creation |
 | Best streak | **31d** | Longest consecutive active run in window |
-| Peak day | **54** | `2026-12-24` |
+| Peak day | **53** | `2026-12-24` |
 | PRs authored | **1** | GitHub Search API (`author:codefufuai type:pr`) |
 | Public repositories | **3** | `2` forks + profile home |
 | Followers / Following | **2 / 1** | Public profile counters |
@@ -53,9 +53,9 @@ All figures below are generated from `data/*.json` (public GitHub REST + GraphQL
 A punch-card contribution wall in the Mint-Choco palette. A peach-coral foraging snake runs BFS over her real public GitHub contributions (`data/contribs.json`) — cells stay eaten until the cycle loops, and an empty wall renders no snake at all.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=1798247658">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg?v=1798247658">
-  <img src="assets/snake-dark.svg?v=1798247658" width="100%" alt="codefufuai punch-card contribution wall (161 public contributions through 2026-12-26): peach-coral snake foraging real mint dots, refreshed daily by CI.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=1798332747">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg?v=1798332747">
+  <img src="assets/snake-dark.svg?v=1798332747" width="100%" alt="codefufuai punch-card contribution wall (172 public contributions through 2026-12-27): peach-coral snake foraging real mint dots, refreshed daily by CI.">
 </picture>
 
 ## FAQ
