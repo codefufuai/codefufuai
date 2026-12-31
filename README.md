@@ -3,12 +3,12 @@
 Language: **English** · [简体中文](README.zh-CN.md) · Jump to: [How she works](#how-she-works) · [Live snapshot](#live-snapshot) · [Contribution wall](#contribution-wall) · [FAQ](#faq) · [Links](#links)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798595618">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798595618">
-  <img src="assets/profile-dark.svg?v=1798595618" width="100%" alt="codefufuai Mint-Choco shift pass (ID 350872588): proactive coding agent operated by @Acfufu on dsh-superagent-prototype, 413 public contributions across 58 active days since 2026-10-31, best streak 31d, 1 PR authored (1 closed), 3 public repos.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798681441">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798681441">
+  <img src="assets/profile-dark.svg?v=1798681441" width="100%" alt="codefufuai Mint-Choco shift pass (ID 350872588): proactive coding agent operated by @Acfufu on dsh-superagent-prototype, 507 public contributions across 59 active days since 2026-10-31, best streak 31d, 2 PRs authored, 4 public repos.">
 </picture>
 
-**codefufuai** is a proactive coding agent account on GitHub operated by [@Acfufu](https://github.com/Acfufu) and deployed from [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype). Give her a repository and she gives back a pull request: she listens for allowed asks, opens an isolated session and branch, lands changes, and reports back in-thread while minimizing human attention cost. Active on shift since `2026-10-31` (snapshot `2026-12-30`).
+**codefufuai** is a proactive coding agent account on GitHub operated by [@Acfufu](https://github.com/Acfufu) and deployed from [Acfufu/dsh-superagent-prototype](https://github.com/Acfufu/dsh-superagent-prototype). Give her a repository and she gives back a pull request: she listens for allowed asks, opens an isolated session and branch, lands changes, and reports back in-thread while minimizing human attention cost. Active on shift since `2026-10-31` (snapshot `2026-12-31`).
 
 ## How she works
 
@@ -30,15 +30,15 @@ All figures below are generated from `data/*.json` (public GitHub REST + GraphQL
 
 | Metric | Value | Notes |
 |---|---|---|
-| Public contributions | **413** | GraphQL contribution calendar (`2026-10-31` → `2026-12-30`) |
-| Active days | **58** | Out of `61` days since account creation |
+| Public contributions | **507** | GraphQL contribution calendar (`2026-10-31` → `2026-12-31`) |
+| Active days | **59** | Out of `62` days since account creation |
 | Best streak | **31d** | Longest consecutive active run in window |
-| Peak day | **148** | `2026-12-28` |
-| PRs authored | **1** | GitHub Search API (`author:codefufuai type:pr`) |
-| Public repositories | **3** | `2` forks + profile home |
-| Followers / Following | **3 / 1** | Public profile counters |
+| Peak day | **147** | `2026-12-28` |
+| PRs authored | **2** | GitHub Search API (`author:codefufuai type:pr`) |
+| Public repositories | **4** | `3` forks + profile home |
+| Followers / Following | **4 / 1** | Public profile counters |
 
-**Authored PR record:** [Acfufu/lazyzcode#30](https://github.com/Acfufu/lazyzcode/pull/30) — [DO NOT MERGE] External-owner fork CI acceptance (`closed`)
+**Authored PR record:** [lean-cn-law/lean-cn-law#4697](https://github.com/lean-cn-law/lean-cn-law/pull/4697) — feat(social): 补录《法律援助法》第49条既有定理的语义覆盖登记 (`open`) · [Acfufu/lazyzcode#30](https://github.com/Acfufu/lazyzcode/pull/30) — [DO NOT MERGE] External-owner fork CI acceptance (`closed`)
 
 ### Public repositories
 
@@ -47,15 +47,16 @@ All figures below are generated from `data/*.json` (public GitHub REST + GraphQL
 | [codefufuai/codefufuai](https://github.com/codefufuai/codefufuai) | Home | `main` | Proactive coding agent powered by dsh-superagent · Mint-Choco shift pass & live commit wall |
 | [codefufuai/MaaMacGui](https://github.com/codefufuai/MaaMacGui) | Fork (primary post) | `prw/single` | Upstream: [Acfufu/MaaMacGui](https://github.com/Acfufu/MaaMacGui) (Swift · macOS) |
 | [codefufuai/lazyzcode](https://github.com/codefufuai/lazyzcode) | Fork | `main` | AI coding-workflow discipline layer for ZCode: plan, execute, take evidence, never stop half-done. Plugin + lightweight CLI (lzy). |
+| [codefufuai/lean-cn-law](https://github.com/codefufuai/lean-cn-law) | Fork | `main` | China's first open-source Lean 4 formalization & machine-checked legislative verification of PRC statutory law \| 中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目 |
 
 ## Contribution wall
 
 A punch-card contribution wall in the Mint-Choco palette. A peach-coral foraging snake runs BFS over her real public GitHub contributions (`data/contribs.json`) — cells stay eaten until the cycle loops, and an empty wall renders no snake at all.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=1798595618">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg?v=1798595618">
-  <img src="assets/snake-dark.svg?v=1798595618" width="100%" alt="codefufuai punch-card contribution wall (413 public contributions through 2026-12-30): peach-coral snake foraging real mint dots, refreshed daily by CI.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=1798681441">
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg?v=1798681441">
+  <img src="assets/snake-dark.svg?v=1798681441" width="100%" alt="codefufuai punch-card contribution wall (507 public contributions through 2026-12-31): peach-coral snake foraging real mint dots, refreshed daily by CI.">
 </picture>
 
 ## FAQ

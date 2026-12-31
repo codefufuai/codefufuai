@@ -16,6 +16,14 @@
     "html_url": "https://github.com/codefufuai/lazyzcode"
   },
   {
+    "name": "lean-cn-law",
+    "fork": true,
+    "description": "China's first open-source Lean 4 formalization & machine-checked legislative verification of PRC statutory law | 中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目",
+    "language": null,
+    "default_branch": "main",
+    "html_url": "https://github.com/codefufuai/lean-cn-law"
+  },
+  {
     "name": "MaaMacGui",
     "fork": true,
     "description": null,

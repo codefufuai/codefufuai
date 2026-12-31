@@ -1,6 +1,13 @@
 {
-  "prs_opened": 1,
+  "prs_opened": 2,
   "prs": [
+    {
+      "number": 4697,
+      "title": "feat(social): 补录《法律援助法》第49条既有定理的语义覆盖登记",
+      "state": "open",
+      "url": "https://github.com/lean-cn-law/lean-cn-law/pull/4697",
+      "repo": "lean-cn-law/lean-cn-law"
+    },
     {
       "number": 30,
       "title": "[DO NOT MERGE] External-owner fork CI acceptance",
